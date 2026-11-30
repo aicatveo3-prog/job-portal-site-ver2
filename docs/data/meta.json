@@ -1,35 +1,35 @@
 {
-  "updated_at": "2026-11-30 08:31",
-  "updated_date": "2026-11-30",
-  "duration_sec": 486.9,
+  "updated_at": "2026-12-01 08:46",
+  "updated_date": "2026-12-01",
+  "duration_sec": 722.3,
   "model": "opencode-go/deepseek-v4.1-flash",
-  "total_jobs": 482,
-  "new_jobs": 0,
-  "goyang_count": 50,
-  "nearby_count": 68,
-  "remote_count": 159,
-  "attachments_read_count": 102,
+  "total_jobs": 533,
+  "new_jobs": 49,
+  "goyang_count": 55,
+  "nearby_count": 77,
+  "remote_count": 169,
+  "attachments_read_count": 115,
   "zone_counts": {
-    "고양시 관내": 50,
-    "인접 출퇴근": 68,
-    "재택근무": 72,
-    "서울 기타": 149,
-    "경기 기타": 140,
-    "전국/기타": 3
+    "고양시 관내": 55,
+    "인접 출퇴근": 77,
+    "재택근무": 77,
+    "서울 기타": 164,
+    "경기 기타": 156,
+    "전국/기타": 4
   },
   "org_counts": {
-    "공공기관": 130,
-    "대기업": 55,
-    "민간기업": 166,
-    "복지·비영리": 72,
-    "외국계": 27,
+    "민간기업": 185,
+    "복지·비영리": 81,
+    "공공기관": 145,
+    "대기업": 60,
+    "외국계": 29,
     "지자체": 31,
-    "표준사업장": 1
+    "표준사업장": 2
   },
   "ai_stats": {
-    "cached": 63,
-    "ai_success": 68,
-    "ai_filtered_out": 43,
+    "cached": 28,
+    "ai_success": 112,
+    "ai_filtered_out": 34,
     "fallback": 0
   },
   "sources": [
@@ -37,31 +37,31 @@
       "id": "goyang",
       "name": "고양시 일자리망",
       "status": "ok",
-      "count": 18,
-      "elapsed_sec": 44.0,
+      "count": 21,
+      "elapsed_sec": 21.1,
       "error": ""
     },
     {
       "id": "kead",
       "name": "한국장애인고용공단",
       "status": "ok",
-      "count": 112,
-      "elapsed_sec": 66.5,
+      "count": 125,
+      "elapsed_sec": 64.5,
       "error": ""
     },
     {
       "id": "work24",
       "name": "고용24",
       "status": "ok",
-      "count": 68,
-      "elapsed_sec": 21.5,
+      "count": 72,
+      "elapsed_sec": 22.5,
       "error": ""
     },
     {
       "id": "jobcnt",
       "name": "서울시장애인일자리센터",
       "status": "ok",
-      "count": 87,
+      "count": 89,
       "elapsed_sec": 12.0,
       "error": ""
     },
@@ -69,32 +69,32 @@
       "id": "alio",
       "name": "잡알리오",
       "status": "ok",
-      "count": 86,
-      "elapsed_sec": 56.4,
+      "count": 95,
+      "elapsed_sec": 52.8,
       "error": ""
     },
     {
       "id": "saramin",
       "name": "사람인",
       "status": "ok",
-      "count": 28,
-      "elapsed_sec": 15.7,
+      "count": 40,
+      "elapsed_sec": 17.5,
       "error": ""
     },
     {
       "id": "modoojob",
       "name": "모두의잡",
       "status": "ok",
-      "count": 47,
-      "elapsed_sec": 14.8,
+      "count": 50,
+      "elapsed_sec": 16.0,
       "error": ""
     },
     {
       "id": "jobaba",
       "name": "잡아바",
       "status": "ok",
-      "count": 45,
-      "elapsed_sec": 0.3,
+      "count": 51,
+      "elapsed_sec": 0.2,
       "error": ""
     }
   ]
