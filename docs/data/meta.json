@@ -1,36 +1,36 @@
 {
-  "updated_at": "2026-12-04 08:47",
-  "updated_date": "2026-12-04",
-  "duration_sec": 484.9,
+  "updated_at": "2026-12-05 13:29",
+  "updated_date": "2026-12-05",
+  "duration_sec": 692.9,
   "model": "opencode-go/deepseek-v4.1-flash",
-  "total_jobs": 649,
-  "new_jobs": 6,
+  "total_jobs": 682,
+  "new_jobs": 24,
   "goyang_count": 61,
-  "nearby_count": 97,
-  "remote_count": 196,
-  "attachments_read_count": 164,
+  "nearby_count": 105,
+  "remote_count": 210,
+  "attachments_read_count": 179,
   "zone_counts": {
     "고양시 관내": 61,
-    "인접 출퇴근": 97,
-    "재택근무": 87,
-    "서울 기타": 204,
-    "경기 기타": 195,
+    "인접 출퇴근": 105,
+    "재택근무": 92,
+    "서울 기타": 211,
+    "경기 기타": 208,
     "전국/기타": 5
   },
   "org_counts": {
-    "공공기관": 188,
-    "대기업": 71,
-    "민간기업": 219,
-    "복지·비영리": 99,
+    "공공기관": 206,
+    "대기업": 75,
+    "민간기업": 227,
+    "복지·비영리": 100,
+    "외국계": 31,
     "지자체": 38,
-    "외국계": 30,
-    "표준사업장": 4
+    "표준사업장": 5
   },
   "ai_stats": {
-    "cached": 66,
-    "ai_success": 76,
-    "ai_filtered_out": 33,
-    "fallback": 0
+    "cached": 42,
+    "ai_success": 82,
+    "ai_filtered_out": 37,
+    "fallback": 12
   },
   "sources": [
     {
@@ -38,15 +38,15 @@
       "name": "고양시 일자리망",
       "status": "ok",
       "count": 25,
-      "elapsed_sec": 20.5,
+      "elapsed_sec": 17.2,
       "error": ""
     },
     {
       "id": "kead",
       "name": "한국장애인고용공단",
       "status": "ok",
-      "count": 159,
-      "elapsed_sec": 45.5,
+      "count": 170,
+      "elapsed_sec": 42.4,
       "error": ""
     },
     {
@@ -54,23 +54,23 @@
       "name": "고용24",
       "status": "ok",
       "count": 77,
-      "elapsed_sec": 20.7,
+      "elapsed_sec": 19.9,
       "error": ""
     },
     {
       "id": "jobcnt",
       "name": "서울시장애인일자리센터",
       "status": "ok",
-      "count": 99,
-      "elapsed_sec": 13.2,
+      "count": 106,
+      "elapsed_sec": 12.7,
       "error": ""
     },
     {
       "id": "alio",
       "name": "잡알리오",
       "status": "ok",
-      "count": 129,
-      "elapsed_sec": 54.2,
+      "count": 140,
+      "elapsed_sec": 52.8,
       "error": ""
     },
     {
@@ -78,15 +78,15 @@
       "name": "사람인",
       "status": "ok",
       "count": 44,
-      "elapsed_sec": 14.9,
+      "elapsed_sec": 15.5,
       "error": ""
     },
     {
       "id": "modoojob",
       "name": "모두의잡",
       "status": "ok",
-      "count": 61,
-      "elapsed_sec": 17.8,
+      "count": 65,
+      "elapsed_sec": 15.9,
       "error": ""
     },
     {
