@@ -166,6 +166,7 @@
       <div class="filter-row">
         <span class="filter-label">맞춤 조건</span>
         <div class="chip-group" id="toggle-filters" role="group" aria-label="세부 조건 필터">
+          <button type="button" class="chip toggle-chip" data-toggle="youth_intern" aria-pressed="false" title="장애인 제한경쟁·전용 전형으로 모집하는 청년 체험형 인턴 공고만 따로 모아봅니다">🎓 장애인제한경쟁 청년체험형 인턴 (<span id="youth-intern-count">0</span>)</button>
           <button type="button" class="chip toggle-chip" data-toggle="welfare_job" aria-pressed="false" title="기본 목록에서는 제외되며, 클릭 시 지자체·국가 장애인일자리사업만 따로 모아봅니다">🏛️ 장애인일자리 (<span id="welfare-count">0</span>)</button>
           <button type="button" class="chip toggle-chip" data-toggle="remote" aria-pressed="false">🏠 재택 가능</button>
           <button type="button" class="chip toggle-chip" data-toggle="disabled_only" aria-pressed="false">♿ 장애인전용·제한경쟁</button>
@@ -191,6 +192,7 @@
         <div class="view-switcher" role="group" aria-label="보기 방식 전환">
           <button type="button" class="view-btn active" id="view-list-btn" aria-pressed="true">📋 목록 보기</button>
           <button type="button" class="view-btn" id="view-map-btn" aria-pressed="false">🗺️ 근무지역 지도 보기</button>
+          <button type="button" class="view-btn" id="view-archive-btn" aria-pressed="false">🎓 청년인턴 3년 아카이브 (<span id="archive-tab-count">0</span>)</button>
         </div>
       </div>
     </div>
@@ -221,6 +223,9 @@
         </aside>
       </div>
     </section>
+
+    <!-- 장애인제한경쟁 청년체험형 인턴 3년 아카이브 -->
+    <section id="archive-view-section" class="archive-section" aria-label="장애인제한경쟁 청년체험형 인턴 3년 아카이브" hidden></section>
 
     <!-- 공고 카드 리스트 -->
     <section id="job-list" class="job-grid" aria-label="채용공고 목록"></section>
@@ -307,7 +312,9 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./data/bundle.js"></script>
+  <script src="./data/intern_archive_bundle.js"></script>
   <script src="./map.js"></script>
+  <script src="./intern_archive.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

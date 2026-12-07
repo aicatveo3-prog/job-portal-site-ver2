@@ -16,8 +16,11 @@ LOGS_DIR = STATE_DIR / "logs"
 
 JOBS_JSON_PATH = DATA_DIR / "jobs.json"
 META_JSON_PATH = DATA_DIR / "meta.json"
+INTERN_ARCHIVE_JSON_PATH = DATA_DIR / "intern_archive.json"
+INTERN_ARCHIVE_BUNDLE_PATH = DATA_DIR / "intern_archive_bundle.js"
 STATE_JSON_PATH = STATE_DIR / "state.json"
 AI_CACHE_PATH = STATE_DIR / "ai_cache.json"
+INTERN_ARCHIVE_CACHE_PATH = STATE_DIR / "intern_archive_cache.json"
 KAKAO_TOKEN_PATH = STATE_DIR / "kakao_tokens.json"
 LOCK_FILE_PATH = STATE_DIR / "running.lock"
 

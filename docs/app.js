@@ -22,6 +22,7 @@
     sort: "new_first",    // new_first(신규 공고 우선, 기본값)
     onlyNew: false,
     toggles: {
+      youth_intern: false,  // 켜면 '장애인제한경쟁 청년체험형 인턴' 공고만 따로 모아보기
       welfare_job: false,   // 기본값 false: 국가/지자체 장애인일자리사업 제외, 켜면 그것만 따로 모아보기
       remote: false,
       disabled_only: false,
@@ -184,6 +185,60 @@
     if (emp === "무기계약직" && /교육공무직/.test(t)) return false;
     if (emp === "공공일자리") return true;
     return /장애인\s*(?:일반형|복지|특화형|맞춤형)?\s*일자리\s*(?:지원)?(?:사업)?|행정도우미|권리중심/.test(t);
+  }
+
+  function isDisabledRestrictedJob(job) {
+    const dt = job.disability_type || "";
+    if (
+      dt.includes("장애인만") ||
+      dt.includes("제한경쟁") ||
+      dt.includes("장애인 전용") ||
+      dt.includes("장애인 전형")
+    ) {
+      return true;
+    }
+    const hay = `${job.title || ""} ${job.disability_detail || ""} ${(job.tags || []).join(" ")}`;
+    return /제한\s*경쟁|장애인\s*(?:전용|전형|부문|분야|구분\s*모집|특별\s*채용|별도\s*전형|만\s*(?:채용|모집|지원))|[\(\[]\s*장애인\s*(?:전형|제한|부문|분야)?\s*[\)\]]/.test(
+      hay
+    );
+  }
+
+  function isYouthExperientialInternJob(job) {
+    const title = job.title || "";
+    const emp = job.employment_type || "";
+    const contract = job.contract_period || "";
+    const tagsStr = (job.tags || []).join(" ");
+    const summaryStr = (job.easy_summary || []).join(" ");
+    const coreText = `${title} ${emp} ${contract} ${tagsStr} ${summaryStr}`;
+    // 잡알리오 원문 상단의 '고용형태: 청년인턴(체험형)'만 확인 (우대사항의 '청년인턴 가점' 오탐 방지)
+    const rawHead = (job.raw_excerpt || "").slice(0, 800);
+    const rawEmpMatch = /고용형태\s*[:：\n]\s*([^\n]{1,35})/.exec(rawHead);
+    const rawEmp = rawEmpMatch ? rawEmpMatch[1] : "";
+
+    const isIntern =
+      /인턴/.test(emp) ||
+      /인턴/.test(title) ||
+      /인턴/.test(rawEmp) ||
+      /#(?:청년인턴|체험형인턴|장애인인턴|인턴)\b/.test(tagsStr);
+    if (!isIntern) return false;
+
+    const hasExperiential = /체험형/.test(coreText) || /체험형/.test(rawEmp);
+    const hasHireOnly =
+      (/채용형|채용연계|전환형/.test(`${title} ${emp} ${rawEmp}`) || /채용형\s*인턴/.test(coreText)) &&
+      !hasExperiential;
+    if (hasHireOnly) return false;
+
+    const isPublicOrg = ["공공기관", "지자체"].includes(job.org_type || "");
+    return (
+      hasExperiential ||
+      /청년\s*(?:체험형\s*)?인턴|청년체험|장애인\s*인턴|행정\s*인턴|공공\s*인턴/.test(coreText) ||
+      /청년\s*인턴/.test(rawEmp) ||
+      isPublicOrg
+    );
+  }
+
+  function isDisabledYouthExperientialInternJob(job) {
+    return isYouthExperientialInternJob(job) && isDisabledRestrictedJob(job);
   }
 
   function isPartTimeJob(job) {
@@ -374,19 +429,17 @@
           return false;
         }
       }
-      // '장애인일자리' 단독 모아보기 모드에서는 복지관 위탁 사업도 함께 보이도록 기관구분 제한 완화
-      if (state.org !== "all" && !state.toggles.welfare_job) {
+      // '장애인일자리' 및 '장애인제한경쟁 청년체험형 인턴' 단독 모아보기 모드에서는 기관구분 분류 오차로 누락되지 않도록 완화
+      if (state.org !== "all" && !state.toggles.welfare_job && !state.toggles.youth_intern) {
         const o = job.org_type || "민간기업";
         if (state.org === "public" && !["공공기관", "지자체"].includes(o)) return false;
         if (state.org === "major" && !["대기업", "외국계", "표준사업장"].includes(o)) return false;
         if (state.org === "general" && !["민간기업", "복지·비영리"].includes(o)) return false;
       }
       if (state.sourceId !== "all" && !(job.source_ids || []).includes(state.sourceId)) return false;
+      if (state.toggles.youth_intern && !isDisabledYouthExperientialInternJob(job)) return false;
       if (state.toggles.remote && !job.is_remote) return false;
-      if (state.toggles.disabled_only) {
-        const dt = job.disability_type || "";
-        if (!dt.includes("장애인만") && !dt.includes("제한경쟁")) return false;
-      }
+      if (state.toggles.disabled_only && !isDisabledRestrictedJob(job)) return false;
       if (state.toggles.hide_restricted && job.residency_restriction) return false;
       if (state.toggles.saved_only && !savedIds.has(job.id)) return false;
 
@@ -444,8 +497,30 @@
     const list = getFilteredJobs();
     const container = document.getElementById("job-list");
     const mapSection = document.getElementById("map-view-section");
+    const archiveSection = document.getElementById("archive-view-section");
+    const filterBox = document.querySelector(".filter-box");
+    const sortWrap = document.querySelector(".sort-wrap");
     const emptyEl = document.getElementById("empty-state");
     const summaryEl = document.getElementById("result-summary");
+
+    // 3년 아카이브 전용 탭 모드
+    if (state.view === "archive") {
+      container.hidden = true;
+      emptyEl.hidden = true;
+      if (mapSection) mapSection.hidden = true;
+      if (filterBox) filterBox.hidden = true;
+      if (sortWrap) sortWrap.hidden = true;
+      if (archiveSection) archiveSection.hidden = false;
+      summaryEl.textContent = "🎓 장애인제한경쟁 청년체험형 인턴 · 수도권 최근 3년 아카이브";
+      if (window.InternArchiveView) {
+        window.InternArchiveView.show();
+      }
+      return;
+    }
+
+    if (archiveSection) archiveSection.hidden = true;
+    if (filterBox) filterBox.hidden = false;
+    if (sortWrap) sortWrap.hidden = false;
 
     summaryEl.textContent = `검색 결과 ${list.length}건 (전체 ${allJobs.length}건)`;
 
@@ -477,6 +552,7 @@
       const contractText = job.contract_period || job.employment_type || "상세 참고";
       const salDisp = formatSalaryDisplay(job);
       const isPart = isPartTimeJob(job);
+      const isYouthIntern = isDisabledYouthExperientialInternJob(job);
       const card = document.createElement("article");
       card.className = "job-card" + (appSt.code === "closed" ? " is-closed" : "");
       const isSaved = savedIds.has(job.id);
@@ -488,6 +564,7 @@
         <div class="card-top">
           <div class="card-badges">
             <span class="badge ${appSt.badgeClass}">${escapeHtml(appSt.badge)}</span>
+            ${isYouthIntern ? '<span class="badge badge-intern">🎓 장애인제한경쟁 청년체험형 인턴</span>' : ""}
             <span class="badge ${zoneBadgeClass(job.distance_zone)}">${zoneEmoji(job.distance_zone)}${escapeHtml(job.distance_zone)}</span>
             <span class="badge badge-org">${escapeHtml(job.org_type)}</span>
             <span class="badge badge-other">${isPart ? "⏰ 시간제" : "💼 전일제"}</span>
@@ -566,6 +643,7 @@
 
     document.getElementById("modal-badges").innerHTML = `
       <span class="badge ${appSt.badgeClass}">${escapeHtml(appSt.badge)}</span>
+      ${isDisabledYouthExperientialInternJob(job) ? '<span class="badge badge-intern">🎓 장애인제한경쟁 청년체험형 인턴</span>' : ""}
       <span class="badge ${zoneBadgeClass(job.distance_zone)}">${zoneEmoji(job.distance_zone)}${escapeHtml(job.distance_zone)}</span>
       <span class="badge badge-org">${escapeHtml(job.org_type)}</span>
       <span class="badge ${severityBadgeClass(sev)}">${escapeHtml(sev)}</span>
@@ -703,6 +781,17 @@
       const key = c.dataset.toggle;
       c.setAttribute("aria-pressed", String(Boolean(state.toggles[key])));
     });
+    const youthInternCountEl = document.getElementById("youth-intern-count");
+    if (youthInternCountEl) {
+      const cnt = allJobs.filter((j) => {
+        if (!isDisabledYouthExperientialInternJob(j)) return false;
+        const st = computeApplicationStatus(j).code;
+        if (state.status === "active" && st === "closed") return false;
+        if (state.status === "closed" && st !== "closed") return false;
+        return true;
+      }).length;
+      youthInternCountEl.textContent = String(cnt);
+    }
     document.querySelectorAll(".kpi-card").forEach((k) => {
       const target = k.dataset.kpi;
       const active =
@@ -736,27 +825,33 @@
     syncUiAndRender();
   }
 
-  function bindEvents() {
-    document.getElementById("view-list-btn").addEventListener("click", () => {
-      state.view = "list";
-      document.getElementById("view-list-btn").classList.add("active");
-      document.getElementById("view-list-btn").setAttribute("aria-pressed", "true");
-      document.getElementById("view-map-btn").classList.remove("active");
-      document.getElementById("view-map-btn").setAttribute("aria-pressed", "false");
-      renderJobs();
+  function setActiveView(viewName) {
+    state.view = viewName;
+    const mapBtns = [
+      ["view-list-btn", "list"],
+      ["view-map-btn", "map"],
+      ["view-archive-btn", "archive"],
+    ];
+    mapBtns.forEach(([id, v]) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const isAct = v === viewName;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-pressed", String(isAct));
     });
+    renderJobs();
+    if (viewName === "map" && window.JobMapView) {
+      window.JobMapView.invalidate();
+    }
+  }
 
-    document.getElementById("view-map-btn").addEventListener("click", () => {
-      state.view = "map";
-      document.getElementById("view-map-btn").classList.add("active");
-      document.getElementById("view-map-btn").setAttribute("aria-pressed", "true");
-      document.getElementById("view-list-btn").classList.remove("active");
-      document.getElementById("view-list-btn").setAttribute("aria-pressed", "false");
-      renderJobs();
-      if (window.JobMapView) {
-        window.JobMapView.invalidate();
-      }
-    });
+  function bindEvents() {
+    document.getElementById("view-list-btn").addEventListener("click", () => setActiveView("list"));
+    document.getElementById("view-map-btn").addEventListener("click", () => setActiveView("map"));
+    const archiveBtn = document.getElementById("view-archive-btn");
+    if (archiveBtn) {
+      archiveBtn.addEventListener("click", () => setActiveView("archive"));
+    }
 
     document.getElementById("search-input").addEventListener("input", (e) => {
       state.query = e.target.value;
@@ -837,6 +932,12 @@
       btn.addEventListener("click", () => {
         const key = btn.dataset.toggle;
         state.toggles[key] = !state.toggles[key];
+        // 상호 배타 토글: 장애인일자리 ↔ 장애인제한경쟁 청년체험형 인턴
+        if (key === "youth_intern" && state.toggles.youth_intern) {
+          state.toggles.welfare_job = false;
+        } else if (key === "welfare_job" && state.toggles.welfare_job) {
+          state.toggles.youth_intern = false;
+        }
         syncUiAndRender();
       });
     });
@@ -864,6 +965,9 @@
     initA11y();
     saveIdsToStorage();
     bindEvents();
+    if (window.InternArchiveView) {
+      window.InternArchiveView.init();
+    }
 
     // http(s) 환경(GitHub Pages / 로컬 서버)에서는 최신 JSON을 fetch하고,
     // 로컬 파일 더블클릭(file://) 환경에서는 bundle.js 데이터를 즉시 사용합니다.

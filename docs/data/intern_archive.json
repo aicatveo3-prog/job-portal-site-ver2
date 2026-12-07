@@ -1,0 +1,1621 @@
+{
+  "updated_at": "2026-12-07 10:07",
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "years": 3,
+  "area_scope": "수도권(고양·서울·경기·재택)",
+  "total_scanned": 127,
+  "total_matched": 29,
+  "elapsed_sec": 1847.9,
+  "items": [
+    {
+      "id": "alio_intern_307341",
+      "year": 2026,
+      "month": 11,
+      "company": "국악방송",
+      "title": "국악방송 체험형 인턴(장애인) 채용 공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307341",
+      "location": "서울시 마포구",
+      "distance_zone": "인접 출퇴근",
+      "distance_rank": 2,
+      "is_remote": false,
+      "posted_date": "2026-11-23",
+      "application_start": "2026-11-23",
+      "deadline": "2026-12-08",
+      "status": "접수중",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 2명 (방송행정 라디오 1명, TV 1명)",
+      "competition_info": "미공개",
+      "work_period": "채용일~2027.6.30",
+      "salary_text": "월 230만원 (세전, 급식비 등 수당 별도)",
+      "salary_monthly_krw": 230,
+      "work_hours": "주 5일, 1일 8시간",
+      "selection_process": "서류(5배수) → 면접(1배수) → 최종",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 장애인고용촉진법상 등록장애인(중증/경증 무관)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "연령 제한 없음",
+      "preferred_certs": "명시 없음 (보훈대상자 가점)",
+      "duties": "방송행정 지원(라디오/TV) — 제작 행정·홍보자료 정리, 계약·지출 업무, 녹화현장 지원 등",
+      "tips": [
+        "장애인 전용(제한경쟁) 공고로 경쟁이 상대적으로 낮아 장애인 구직자에게 기회가 큼",
+        "직무수행계획서를 요구하므로 지원 직무(라디오/TV)에 맞춘 구체적 수행계획을 준비",
+        "서류전형 합격 후 장애인 증빙자료 제출이 필수이므로 복지카드 등 서류를 미리 준비"
+      ],
+      "attachments": [
+        {
+          "name": "국악방송 체험형 인턴(장애인) 채용 공고.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3089519"
+        },
+        {
+          "name": "(참고자료) 입사지원서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3089520"
+        },
+        {
+          "name": "국악방송_직무기술서_방송행정.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3089521"
+        },
+        {
+          "name": "채용서류 반환청구서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3089522"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_307297",
+      "year": 2026,
+      "month": 11,
+      "company": "세종학당재단",
+      "title": "2027년 세종학당재단 상반기 체험형 청년인턴 채용 공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307297",
+      "location": "서울특별시 서초구",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2026-11-20",
+      "application_start": "2026-11-20",
+      "deadline": "2026-12-07",
+      "status": "접수중",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 1명 (일반 5명, 총 6명 중)",
+      "competition_info": "미공개",
+      "work_period": "약 6개월 (계약일~2027.06.30)",
+      "salary_text": "월 224만원 (2027년 최저임금 반영)",
+      "salary_monthly_krw": 224,
+      "work_hours": "주 5일, 1일 8시간(09:00~18:00), 주 40시간",
+      "selection_process": "서류심사(3배수) → 최종면접(1배수)",
+      "has_written_test": false,
+      "regular_bonus": "계약만료 후 또는 재직 중(60일 이상) 재단 신입 공채 응시 시 1회 서류심사 면제",
+      "has_regular_bonus": true,
+      "disability_condition": "장애인 제한경쟁 · 「장애인 고용촉진 및 직업재활법 시행령」 제3조 장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세 이상 34세 이하 (임용일 기준, 재단 청년인턴 무경험자)",
+      "preferred_certs": "한국사능력검정시험 2급 이상(1점), 보훈대상자·장애인·기초수급자·북한이탈주민·다문화가족 가점",
+      "duties": "재단 경영 및 사업 행정업무 지원",
+      "tips": [
+        "장애인 제한경쟁 1명 별도 선발로 상대적으로 경쟁이 낮을 수 있음",
+        "체험형 인턴 후 신입 공채 서류면제(1회) 혜택이 있어 인턴 경험 가치가 큼",
+        "한국사 2급 이상 가점과 행정·사업 지원 경험을 미리 준비"
+      ],
+      "attachments": [
+        {
+          "name": "2027년 세종학당재단 상반기 체험형 청년인턴 채용 공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3089171"
+        },
+        {
+          "name": "입사지원서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3089172"
+        },
+        {
+          "name": "직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3089173"
+        },
+        {
+          "name": "공고문 증빙 일체.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3089174"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_307583",
+      "year": 2026,
+      "month": 11,
+      "company": "근로복지공단",
+      "title": "[안산병원] 2026년도 하반기 청년(체험형)인턴 장애전형 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307583",
+      "location": "경기 안산시 상록구",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2026-11-30",
+      "application_start": "2026-11-30",
+      "deadline": "2026-12-07",
+      "status": "접수중",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애전형 9명",
+      "competition_info": "미공개",
+      "work_period": "6개월 (임용일로부터, 최대 9개월까지 연장 가능)",
+      "salary_text": "월 1,761천원 수준 (기본급 및 식대 포함, 1일 6시간 기준)",
+      "salary_monthly_krw": 176,
+      "work_hours": "주 5일, 1일 4시간 또는 6시간 시간선택제",
+      "selection_process": "서류(적격자 전원) → 면접(집단·개별) → 서류검증",
+      "has_written_test": false,
+      "regular_bonus": "정규직 전환 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애전형 · 등록장애인(중증/경증 무관, 한국장애인고용공단 추천자 포함)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세~34세 (원서접수 마감일 기준, 제대군인 연장)",
+      "preferred_certs": "취업지원대상자 가점(모집단위 4명 이상 시)",
+      "duties": "사무지원, 의료지원, 병동지원, 시설 및 환경 업무지원 등",
+      "tips": [
+        "장애전형 체험형 인턴으로 학력·경력 제한이 없어 진입장벽이 낮음",
+        "시간선택제(4·6시간)로 근무 가능하나 학업 병행을 위한 근무시간 조정은 불가하니 유의",
+        "서류는 적격자 전원 통과 후 면접 중심이므로 직업기초능력·직무수행능력 면접 대비에 집중"
+      ],
+      "attachments": [
+        {
+          "name": "261130 [안산병원] 26년도 하반기 청년(체험형)인턴 장애전형 채용 공고문.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3091107"
+        },
+        {
+          "name": "261130 [안산병원] 26년도 하반기 청년(체험형)인턴 장애전형 입사지원서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3091008"
+        },
+        {
+          "name": "261130 [안산병원] 26년도 하반기 청년(체험형)인턴 장애전형 직무기술서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3091009"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_307096",
+      "year": 2026,
+      "month": 11,
+      "company": "해양환경공단",
+      "title": "2026년 하반기 2차 체험형 청년인턴(장애인 제한경쟁) 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307096",
+      "location": "서울 (본사)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2026-11-16",
+      "application_start": "2026-11-16",
+      "deadline": "2026-11-26",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 2명",
+      "competition_info": "1차 응시 5명 / 선발 4명 (최종 미정)",
+      "work_period": "6개월 (2026.12.14~2027.06.18)",
+      "salary_text": "월 2,156,880원 (2027년부터 2,236,300원)",
+      "salary_monthly_krw": 216,
+      "work_hours": "주 5일, 1일 8시간 (주 40시간)",
+      "selection_process": "서류전형(적격심사, 적격자 전원 면접) → 면접전형(대면) → 최종합격",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 「장애인고용촉진 및 직업재활법」 제2조 등록장애인(중증/경증 무관)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세 이상 만 34세 이하 (제대군인 최대 3세 연장)",
+      "preferred_certs": "자격 제한 없음 (취업지원대상자·장애인·저소득층·북한이탈주민 등 가점)",
+      "duties": "본사(서울) 사무행정 보조",
+      "tips": [
+        "명시적 장애인 제한경쟁 공고로 장애인만 지원 가능하므로 장애인 증명서를 사전 준비",
+        "서류는 적격심사(자격·블라인드 위배 여부)로 적격자 전원 면접이므로 블라인드 작성 규정 준수가 중요",
+        "우대 가점(장애 정도별 5~10%)이 있어 중증 여부·증빙을 정확히 갖출 것"
+      ],
+      "attachments": [
+        {
+          "name": "채용공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087818"
+        },
+        {
+          "name": "입사지원서.hwpx",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087819"
+        },
+        {
+          "name": "직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087820"
+        },
+        {
+          "name": "별지서식.zip",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087821"
+        },
+        {
+          "name": "유의사항.zip",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087822"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_306900",
+      "year": 2026,
+      "month": 11,
+      "company": "공무원연금공단",
+      "title": "사회형평적 체험형 청년인턴 채용(3차)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=306900",
+      "location": "서울·제주 (장애 전형: 수도권 4명·제주권 1명)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2026-11-10",
+      "application_start": "2026-11-10",
+      "deadline": "2026-11-24",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애 5명 (전체 9명 중, 수도권 4·제주권 1)",
+      "competition_info": "미공개",
+      "work_period": "약 7개월 (2026.12.11~2027.06.30, 우수인턴 3개월 연장 가능)",
+      "salary_text": "월 1,084,000원 (장애 전형 반일제, 세전 / 2027년부터 최저임금 반영)",
+      "salary_monthly_krw": 108,
+      "work_hours": "주 20시간, 1일 4시간 (반일제, 오전 09:00~13:30 또는 오후 13:30~18:00 선택)",
+      "selection_process": "서류전형(적격심사) → 면접전형(비대면) → 최종합격",
+      "has_written_test": false,
+      "regular_bonus": "우수인턴 선정 시 3년 이내 신입직원 채용 서류전형 면제 1회 부여",
+      "has_regular_bonus": true,
+      "disability_condition": "장애 전형 별도모집(구분모집) · 「장애인고용촉진 및 직업재활법」 제2조 등록장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 18세 이상 만 34세 이하 (1991.11.25~2008.11.24 출생, 제대군인 연장)",
+      "preferred_certs": "중증장애인(면접 3%)·취업지원대상자·북한이탈주민·한부모·다문화 가점 (최대 10점)",
+      "duties": "연금·재해보상 등 행정업무 지원",
+      "tips": [
+        "장애 전형이 별도 모집되므로 반드시 '장애' 전형으로 지원하고 중복지원은 불합격 처리됨에 유의",
+        "장애 전형은 반일제(주 20시간) 근무로 보수가 낮은 대신 우수인턴 시 신입채용 서류전형 면제 혜택이 큼",
+        "중증장애인은 면접 가점이 있으므로 중증장애인확인서 등 증빙을 준비"
+      ],
+      "attachments": [
+        {
+          "name": "사회형평적 체험형 청년인턴 채용 공고(3차).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086286"
+        },
+        {
+          "name": "[별첨4] 입사지원서.hwpx",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086287"
+        },
+        {
+          "name": "[별첨1] 직무 설명자료.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086288"
+        },
+        {
+          "name": "기타 별첨자료(공무원연금공단).zip",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086289"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_307063",
+      "year": 2026,
+      "month": 11,
+      "company": "한국교통안전공단",
+      "title": "2026년 제5차 한국교통안전공단 경기남부본부 기간제근로자(청년인턴) 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307063",
+      "location": "경기 남부(용인 등)",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2026-11-19",
+      "application_start": "2026-11-19",
+      "deadline": "2026-12-04",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 2명 (전체 4명 중)",
+      "competition_info": "미공개",
+      "work_period": "공고문 참고 (직무별 상이)",
+      "salary_text": "공고문 참고",
+      "salary_monthly_krw": null,
+      "work_hours": "공고문 참고",
+      "selection_process": "서류심사(3배수) → 면접심사(1배수)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 별도모집(청년인턴 사무_장애) · 등록장애인(중증/경증 무관)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세~34세 (제대군인 상한 연장)",
+      "preferred_certs": "명시 없음 (취업지원대상자·장애인·북한이탈주민·다문화·자립지원·수급자/한부모·이전지역인재 가점)",
+      "duties": "행정업무 및 사무 보조(청년인턴 사무_장애), 안전사업처(경기남부) 근무",
+      "tips": [
+        "청년인턴(사무_장애)는 장애인 별도 모집으로 일반 사무 트랙과 경쟁이 구분되므로 접수 시 '사무_장애' 분야를 정확히 선택해야 합니다.",
+        "필기시험 없이 서류(3배수)·면접(1배수)으로만 선발되니 자기소개서와 직무 적합성 서술에 집중하세요.",
+        "공고일 기준 취업 중인 자는 지원 불가이므로 접수 전 미취업 상태를 반드시 확인해야 합니다."
+      ],
+      "attachments": [
+        {
+          "name": "2026년 제5차 기간제근로자 통합채용 공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087575"
+        },
+        {
+          "name": "직무기술서(경기남부 5차).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087576"
+        },
+        {
+          "name": "기타 첨부파일.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087577"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_307047",
+      "year": 2026,
+      "month": 11,
+      "company": "한국교통안전공단",
+      "title": "2026년 제5차 한국교통안전공단 경기북부본부 기간제근로자(청년인턴) 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=307047",
+      "location": "경기 북부",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2026-11-19",
+      "application_start": "2026-11-19",
+      "deadline": "2026-12-04",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 1명 (전체 2명 중)",
+      "competition_info": "미공개",
+      "work_period": "공고문 참고 (직무별 상이)",
+      "salary_text": "공고문 참고",
+      "salary_monthly_krw": null,
+      "work_hours": "공고문 참고",
+      "selection_process": "서류심사(3배수) → 면접심사(1배수)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 별도모집(청년인턴 사무_장애) · 등록장애인(중증/경증 무관)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세~34세 (제대군인 상한 연장)",
+      "preferred_certs": "명시 없음 (취업지원대상자·장애인·북한이탈주민·다문화·자립지원·수급자/한부모·이전지역인재 가점)",
+      "duties": "사무보조 및 민원응대(청년인턴 사무_장애)",
+      "tips": [
+        "사무_장애 트랙은 장애인 별도 모집으로 일반 검사 트랙과 구분되므로 지원 분야를 정확히 선택하세요.",
+        "서류 3배수·면접 1배수로 필기 없이 진행되니 사무보조·민원응대 경험을 자기소개서에 구체적으로 녹여내세요.",
+        "공고일 기준 취업 중이면 지원이 제한되므로 미취업 상태와 마감일 오전 10시 접수 시간을 확인하세요."
+      ],
+      "attachments": [
+        {
+          "name": "2026년_제5차_기간제근로자_통합채용_공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087463"
+        },
+        {
+          "name": "직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087464"
+        },
+        {
+          "name": "기타_첨부파일.hwpx",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3087465"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_302115",
+      "year": 2026,
+      "month": 6,
+      "company": "농림수산식품교육문화정보원",
+      "title": "2026년 하반기 통합 채용(일반직, 계약직(육아휴직 대체), 체험형 청년인턴)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=302115",
+      "location": "세종(본원)·서울(귀농귀촌종합센터)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2026-06-29",
+      "application_start": "2026-06-29",
+      "deadline": "2026-07-15",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인(사무행정) 2명 (전체 10명 중)",
+      "competition_info": "1차 2명 선발(3명 응시) / 최종 1명 선발 (3:1)",
+      "work_period": "약 6개월 (2026.09.01~2027.02.28)",
+      "salary_text": "월 226만원 수준",
+      "salary_monthly_krw": 226,
+      "work_hours": "주 5일, 1일 8시간",
+      "selection_process": "서류(5배수) → 면접(필기 없음)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 별도전형(체험형 청년인턴 사무행정-장애) · 등록장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "공고마감일 기준 만 15세~34세 (제대군인 상한 연장)",
+      "preferred_certs": "취업지원대상자(5~10점), 장애인 5점, 저소득층 5점, 북한이탈주민 5점, 다문화가족 5점, 이전지역(대전·세종·충북·충남) 인재 5점, 한국사 1~2급 5점",
+      "duties": "경영·농업농촌 교육·정보화·홍보·귀농귀촌 등 기관 사업 운영 지원",
+      "tips": [
+        "'사무행정(장애)' 별도 분야로 장애인만 경쟁하므로 경쟁률이 낮아 노려볼 만함",
+        "체험형 청년인턴은 필기 없이 서류+면접으로 진행되니 자기소개서·직무이해도 준비가 핵심",
+        "한국사 1~2급, 이전지역 인재 등 가점 항목을 미리 확인해 증빙 준비"
+      ],
+      "attachments": [
+        {
+          "name": "1. 2026년 하반기 통합 채용 공고.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3058479"
+        },
+        {
+          "name": "2. 입사지원서.hwpx",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3058480"
+        },
+        {
+          "name": "3. 직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3058481"
+        },
+        {
+          "name": "4. 개인정보수집 활용 동의서 및 채용서류 반환청구서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3058482"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_301988",
+      "year": 2026,
+      "month": 6,
+      "company": "한국산업은행",
+      "title": "한국산업은행 2026년 2차 청년인턴 채용공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=301988",
+      "location": "서울·경기(본점, 서울·경기권 소재 지점)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2026-06-25",
+      "application_start": "2026-06-25",
+      "deadline": "2026-07-09",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 부문 20명 (전체 120명 중)",
+      "competition_info": "미공개",
+      "work_period": "약 5.5개월 (2026.09.01~2027.02.19, 평가 양호 시 3개월 연장 가능)",
+      "salary_text": "월 216만원 (4대보험 및 세금 포함)",
+      "salary_monthly_krw": 216,
+      "work_hours": "주 40시간, 1일 8시간 (09:00~18:00)",
+      "selection_process": "서류(2.5배수) → 온라인 인성검사 → 직무능력면접",
+      "has_written_test": false,
+      "regular_bonus": "신입행원 채용 시 청년인턴 근무경험자 우대(내부기준)",
+      "has_regular_bonus": true,
+      "disability_condition": "장애인 부문 별도 모집 · 등록장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "채용예정일 기준 만 34세 이하('91.09.02 이후 출생), 군필 상한 연장",
+      "preferred_certs": "취업지원대상자, 장애인(타 부문 지원 시), 저소득층, 한국사능력검정 2급 이상",
+      "duties": "은행업무 지원",
+      "tips": [
+        "장애인 부문은 20명 대규모 선발이며 근무기간이 타 부문보다 길어(약 5.5개월) 경험 축적에 유리",
+        "장애인 부문은 대면면접으로 진행되고 장애인 증명서가 필수 제출이므로 사전 준비 철저",
+        "서류 합격 후 온라인 인성검사를 미실시하면 면접 응시 불가하니 일정 놓치지 말 것"
+      ],
+      "attachments": [
+        {
+          "name": "2026년 2차 청년인턴 채용공고.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3057715"
+        },
+        {
+          "name": "2026년 2차 청년인턴 채용 FAQ.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3057716"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_301906",
+      "year": 2026,
+      "month": 6,
+      "company": "한국승강기안전공단",
+      "title": "2026년 하반기 업무직·체험형 청년인턴 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=301906",
+      "location": "서울, 경기·인천, 충청·대전, 부산·울산·경남, 전북 (체험형 인턴) / 경남 진주, 강원 원주 (업무직)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2026-06-23",
+      "application_start": "2026-06-23",
+      "deadline": "2026-07-07",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁(체험형 인턴) 31명 (전체 33명 중)",
+      "competition_info": "업무직(A1) 1차 23명 응시 / 최종 1명 선발 (체험형 인턴 분야는 미공개)",
+      "work_period": "약 11개월 (2026.08.10~2027.07.02)",
+      "salary_text": "연 약 2,397만원 (월 약 200만원)",
+      "salary_monthly_krw": 200,
+      "work_hours": "주 5일, 1일 6시간 (주 30시간)",
+      "selection_process": "서류전형 → 면접전형 (면접 60점 이상 고득점 순 선발)",
+      "has_written_test": false,
+      "regular_bonus": "체험형 청년인턴 수료 시 채용형 인턴 전형 가산점 부여",
+      "has_regular_bonus": true,
+      "disability_condition": "장애인 제한경쟁 · 장애인고용촉진법상 장애인(중증/경증 무관) + 만34세 이하 청년",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 34세 이하 청년 (제대군인 최대 3년 연장)",
+      "preferred_certs": "한국사능력검정시험 1~3급, 인공지능활용능력시험(AICE) Associate, 저소득층·다문화·북한이탈주민·자립준비청년 가점(최대 10%)",
+      "duties": "사무공간 내·외부 환경미화, 승강기 안전교육 등 사무, 행정업무·민원 대응·문서 수발 등",
+      "tips": [
+        "체험형 인턴은 장애인과 만34세 이하 청년 요건을 동시에 충족해야 하므로 지원 전 자격을 확인하세요.",
+        "인턴 수료 시 채용형 인턴 전형 가산점이 부여되므로 근무 성실도가 중요합니다.",
+        "한국사·AICE 등 가점 자격증을 미리 취득하면 면접 가산점(최대 10%)에 유리합니다."
+      ],
+      "attachments": [
+        {
+          "name": "1. (채용공고문) 2026년 하반기 업무직 체험형인턴 채용 (2026-4호).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3057201"
+        },
+        {
+          "name": "2. (입사지원서) 2026년 하반기 업무직 체험형인턴 채용(참고용).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3057202"
+        },
+        {
+          "name": "3. (직무기술서) 2026년 하반기 업무직 체험형인턴 채용.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3057203"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_301715",
+      "year": 2026,
+      "month": 6,
+      "company": "국립아시아문화전당재단",
+      "title": "2026년 국립아시아문화전당재단 청년인턴 채용 연장공고(장애인 제한경쟁)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=301715",
+      "location": "광주광역시 동구 (국립아시아문화전당재단)",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2026-06-16",
+      "application_start": "2026-06-16",
+      "deadline": "2026-06-23",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 2명 (전체 2명)",
+      "competition_info": "1차 6명 응시·5명 선발 / 최종 1명 선발 (6:1)",
+      "work_period": "6개월 (임용일로부터, 임용예정 2026.07.13)",
+      "salary_text": "월 2,156,880원 (세전, 예산 범위 내 중식비 별도 지급 가능)",
+      "salary_monthly_krw": 216,
+      "work_hours": "주 5일, 09:00~18:00 (주 40시간, 휴게 1시간)",
+      "selection_process": "서류(5배수) → 면접(1배수) → 결격사유 조회",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 등록장애인(장애인고용촉진 및 직업재활법상 장애인)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15~34세 청년 (제대군인 최대 3세 연장)",
+      "preferred_certs": "기초생활수급자·한부모가족·광주·전남 지역인재 서류 가점(만점의 2%), 지원분야 업무경력 우대, 보훈대상자 동점 시 우대",
+      "duties": "문화예술일반 사무직 청년인턴 — 문화예술 행정·사업 지원 (세부 직무는 직무기술서 참조)",
+      "tips": [
+        "장애인 증명서가 필수 제출서류이므로 면접 전 발급 가능 여부를 사전 확인",
+        "서류 5배수·면접 1배수 구조로 서류 통과가 관건이며 지역인재·수급자 가점을 활용",
+        "배수미달 연장공고로 기존(2026.05.27) 공고분야와 중복지원 시 일괄 불합격되므로 유의"
+      ],
+      "attachments": [
+        {
+          "name": "2026년 국립아시아문화전당재단 청년인턴 채용 연장 공고문.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3056200"
+        },
+        {
+          "name": "별첨2. 청년인턴지원서양식.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3056201"
+        },
+        {
+          "name": "붙임1. 청년인턴 직무기술서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3056202"
+        },
+        {
+          "name": "첨부1. 블라인드 채용 위반사항 안내 및 지원서 불이익 검토 기준.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3056203"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_294610",
+      "year": 2025,
+      "month": 12,
+      "company": "한국주택금융공사",
+      "title": "2026년도 상반기 체험형 인턴 채용공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=294610",
+      "location": "전국 (부산 본사, 서울·경기·인천·대전·대구·광주·울산·강원·충청·경상·전라·제주·세종)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2025-12-31",
+      "application_start": "2025-12-31",
+      "deadline": "2026-01-16",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인특별전형 10명 (전체 190명 중)",
+      "competition_info": "지사별 일반전형 표 공개(예: 서울남부 1차 18명→최종 6명, 38:1) / 장애인특별전형 미공개",
+      "work_period": "공고문 참고 (상반기 근무)",
+      "salary_text": "공고문 참고",
+      "salary_monthly_krw": null,
+      "work_hours": "공고문 참고",
+      "selection_process": "서류전형(모집분야별 3배수) → 면접전형(1배수, 예비합격자 전원)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인특별전형 · 등록장애인(중증장애인 포함)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세 이상 ~ 만 34세 이하 (1991.1.17~2011.1.16 출생)",
+      "preferred_certs": "보훈대상자·장애인(중증 포함)·사회적 배려대상자 우대(가점, 중복 시 유리한 하나만)",
+      "duties": "모집분야(운영부점)별 주택금융 업무 지원 및 사무 보조",
+      "tips": [
+        "장애인특별전형은 일반전형과 별도로 10명 선발하며, 모집부점별 중복지원 불가",
+        "서류 3배수→면접 1배수 구조로 서류 단계 변별력이 큼",
+        "전국 지사 배치이므로 거주지·출퇴근 가능 지역(부점)을 미리 확인"
+      ],
+      "attachments": [
+        {
+          "name": "붙임1. 채용공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3016815"
+        },
+        {
+          "name": "붙임2. 입사지원서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3016816"
+        },
+        {
+          "name": "붙임3. 직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3016817"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_287632",
+      "year": 2025,
+      "month": 6,
+      "company": "한국식품안전관리인증원",
+      "title": "2025년 제5차 체험형인턴 및 제7차 계약직직원 채용 공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=287632",
+      "location": "충북 청주시 오송읍(본원) 외 서울·부산·대구·광주·대전·경기·강원·제주",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2025-06-25",
+      "application_start": "2025-06-25",
+      "deadline": "2025-07-03",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 1명 (전체 8명 중)",
+      "competition_info": "1차 1명 응시 / 최종 1명 선발 (1:1)",
+      "work_period": "공고문 참고 (임용예정일 2025.07.21)",
+      "salary_text": "공고문 참고",
+      "salary_monthly_krw": null,
+      "work_hours": "공고문 참고",
+      "selection_process": "서류접수 → 서류전형(3배수) → 면접시험",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 등록장애인(중증/경증 무관)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 34세 미만 (임용예정일 기준)",
+      "preferred_certs": "식품기사·축산기사 등 자격증, 취업지원대상자·지역인재·고졸인재·경력단절여성·저소득층 등",
+      "duties": "HACCP 인증심사 기술지원 및 식품·축산물 안전관리인증 관련 업무",
+      "tips": [
+        "장애인 제한경쟁은 계약직(라급)으로 별도 전형이니 지원 시 모집분야를 정확히 확인할 것",
+        "서류전형은 학교교육·경력·직업교육·자격증·자기소개서 정량+정성 평가로 3배수를 선발하므로 자격증과 직무적합성 서술을 충실히 준비",
+        "식품기사·축산기사 등 관련 자격증이 서류 배점에 직접 반영되므로 사전 취득을 권장"
+      ],
+      "attachments": [
+        {
+          "name": "2025년 제5차 체험형인턴 및 제7차 계약직직원 채용 공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2972222"
+        },
+        {
+          "name": "입사지원서.zip",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2972223"
+        },
+        {
+          "name": "직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2972224"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_287230",
+      "year": 2025,
+      "month": 6,
+      "company": "주택도시보증공사",
+      "title": "2025년 하반기 주택도시보증공사 체험형 청년인턴 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=287230",
+      "location": "전국(서울·인천·대전·부산·광주·경기·충북)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2025-06-17",
+      "application_start": "2025-06-17",
+      "deadline": "2025-07-01",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 10명 (전체 100명 중, 서울 5·부산 5)",
+      "competition_info": "미공개",
+      "work_period": "6개월 (2025.08.12~2026.02.11)",
+      "salary_text": "월 2,100,000원 (세전, 4대보험 가입)",
+      "salary_monthly_krw": 210,
+      "work_hours": "주 5일, 1일 8시간 (주 40시간)",
+      "selection_process": "서류전형(2배수) → 면접전형(1배수)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 「장애인고용촉진 및 직업재활법」에 따른 장애인 (사회형평전형 장애 부문 별도 선발)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세 이상 만 34세 이하 (제대군인 최대 만 37세)",
+      "preferred_certs": "명시 없음 (장애·저소득층·보훈 등 서류·면접 가점)",
+      "duties": "보증상품 상담·홍보·서류안내 등 업무보조, 보증사후관리 관련 사업장 현장점검 지원, 채권관리 서류접수·상담지원 등 부서별 업무보조",
+      "tips": [
+        "사회형평(장애) 전형은 서울·부산 지역별로 별도 선발되므로 희망 근무지를 먼저 정하고 지원 전략을 세우세요.",
+        "과거 HUG 체험형 인턴 유경험자는 지원 불가하니 인턴 이력을 반드시 확인하세요.",
+        "서류는 직무능력 기반 자기소개서(100점) 평가이므로 보증·금융 직무 이해도와 경험을 구체적으로 기술하세요."
+      ],
+      "attachments": [
+        {
+          "name": "1. 채용공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969804"
+        },
+        {
+          "name": "2. 입사지원서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969805"
+        },
+        {
+          "name": "3. NCS 직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969806"
+        },
+        {
+          "name": "4. 기타 안내자료.zip",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969807"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_287504",
+      "year": 2025,
+      "month": 6,
+      "company": "학교법인한국폴리텍",
+      "title": "한국폴리텍대학 화성캠퍼스 청년인턴(장애인 제한경쟁) 공개채용 재공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=287504",
+      "location": "경기도 화성시 팔탄면",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2025-06-23",
+      "application_start": "2025-06-23",
+      "deadline": "2025-07-01",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 2명",
+      "competition_info": "1차 1명 응시 / 최종 1명 선발 (1:1)",
+      "work_period": "3개월 (2025.07.14~2025.10.13)",
+      "salary_text": "월 1,248,135원 (세전, 시간선택제)",
+      "salary_monthly_krw": 125,
+      "work_hours": "주 5일(월~금), 1일 4시간 (시간선택제)",
+      "selection_process": "서류전형(전원 면접 기회) → 면접전형",
+      "has_written_test": false,
+      "regular_bonus": "수료 시 사무직원 공채 필기전형 3% 가점",
+      "has_regular_bonus": true,
+      "disability_condition": "장애인 제한경쟁 · 등록장애인(중증/경증 무관)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세~34세 청년",
+      "preferred_certs": "중증장애인(면접 5% 가점), 취업지원대상자, 저소득층, 다문화가족자녀, 북한이탈주민, 자립준비청년",
+      "duties": "행정업무 지원 등",
+      "tips": [
+        "장애인 제한경쟁 전형으로 등록장애인 요건 충족 시 경쟁이 낮은 편이니 적극 지원 권장",
+        "서류전형은 자격 충족 시 전원에게 면접 기회가 주어지므로 면접 준비에 집중할 것",
+        "중증장애인은 면접 만점의 5% 가점이 있으니 중증장애인 확인서를 준비"
+      ],
+      "attachments": [
+        {
+          "name": "청년인턴(장애인 제한경쟁) 공개채용 공고문(재공고).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2971544"
+        },
+        {
+          "name": "응시원서 등 서류.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2971545"
+        },
+        {
+          "name": "NCS 기반 직무설명자료(청년인턴).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2971546"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_287415",
+      "year": 2025,
+      "month": 6,
+      "company": "한국소방산업기술원",
+      "title": "2025년 제2차 체험형 청년인턴 채용 공고",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=287415",
+      "location": "경기 용인·충북 음성",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2025-06-19",
+      "application_start": "2025-06-19",
+      "deadline": "2025-07-03",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 2명 (전체 24명 중, 사무행정/시험인증·용인)",
+      "competition_info": "제한경쟁(장애인) 1차 2명 응시 / 최종 0명 선발 (0:1)",
+      "work_period": "6개월 (근무시작일로부터)",
+      "salary_text": "월 215만원",
+      "salary_monthly_krw": 215,
+      "work_hours": "주 5일, 1일 8시간 (09:00~18:00)",
+      "selection_process": "1차 인성검사+서류심사 → 2차 면접(다대다 블라인드, 60점 이상 고득점순)",
+      "has_written_test": false,
+      "regular_bonus": "우수인턴 선발 시 정규직 채용 특별가점 부여",
+      "has_regular_bonus": true,
+      "disability_condition": "장애인 제한경쟁(사무행정/시험인증) · 장애인고용촉진법상 장애인(중증장애인 확인서 제출)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세~34세 (입사예정일 2025.8.5 기준, 제대군인 연장)",
+      "preferred_certs": "취업지원대상자, 장애인, 저소득층, 다문화가족, 북한이탈주민, 자립준비청년 (2차 면접 가점)",
+      "duties": "사무행정/시험인증 지원(기획·홍보·경영평가, 형식승인·성능인증·KFI인정·공기질 분석 등); 일반경쟁은 경영기획·안전관리·시험검사·위험물·소방장비",
+      "tips": [
+        "장애인은 별도 제한경쟁(사무행정/시험인증)으로 지원 가능한 유일한 전형",
+        "필기 없이 인성검사+서류+면접으로 진행되며 우수인턴 시 정규직 특별가점 부여",
+        "분야별 경쟁률 편차(3.67~46:1)가 크므로 분야 선택 전략이 중요"
+      ],
+      "attachments": [
+        {
+          "name": "2025년 제2차 청년인턴 채용 공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2970705"
+        },
+        {
+          "name": "(별첨1) 입사지원서 블라인드 채용 위배사항 기준 안내문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2970706"
+        },
+        {
+          "name": "(별첨2) 국가유공자 등 채용시험 가점적용 기준 안내문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2970707"
+        },
+        {
+          "name": "(별첨3) 채용서류 반환청구서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2970708"
+        },
+        {
+          "name": "(별첨4) 채용전형 이의신청서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2970709"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_287248",
+      "year": 2025,
+      "month": 6,
+      "company": "한국전력공사",
+      "title": "2025년 제2차 장애인 체험형 인턴 채용공고 [경기본부]",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=287248",
+      "location": "경기도 수원시 팔달구(경기본부) 및 경기 일대 예하 사업소",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2025-06-17",
+      "application_start": "2025-06-17",
+      "deadline": "2025-07-02",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 13명 (경기본부)",
+      "competition_info": "25명 응시 / 최종 14명 선발 (1.79:1)",
+      "work_period": "4개월 (2025.07.14~2025.11.13, 근무평정 따라 연장 가능)",
+      "salary_text": "일급 80,240원 (주 40시간 기준, 세전) / 교통비·사택 미제공",
+      "salary_monthly_krw": 209,
+      "work_hours": "주 20~40시간 이내 유연근무 (급여비례)",
+      "selection_process": "면접 단일전형(1배수, 100점)",
+      "has_written_test": false,
+      "regular_bonus": "12개월 이상 근무 시 신입사원 장애인 전형 지원 시 가점 부여",
+      "has_regular_bonus": true,
+      "disability_condition": "장애인 제한경쟁 · 등록장애인(장애인고용촉진법 제2조 및 시행령 제3조 해당자)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "연령 제한 없음 (학력·자격·외국어 제한 없음)",
+      "preferred_certs": "국가유공자 면접 5~10% 가점, 동점자 시 취업지원대상자·중증장애인 우선",
+      "duties": "전력사업 홍보·마케팅·사회공헌 지원, 문서작성·데이터 관리·회의행사 보조, 사옥 시설물·차량 5부제 등 안전보건, 전기사용계약·우편물·현장고객 응대 보조",
+      "tips": [
+        "면접 단일전형(1배수)이라 서류·자기소개서보다 블라인드 면접 대비가 당락을 좌우하므로 직무기술서 기반 사무·고객응대 역량을 준비할 것",
+        "희망근무지 1·2·3순위를 반드시 기재해야 하며 실제 배치는 희망지와 다를 수 있으니 경기본부 예하 사업소 소재지를 미리 확인할 것",
+        "12개월 이상 근무 시 신입 장애인 전형 가점이 주어지므로 장기 근무 및 근무평정 관리가 유리"
+      ],
+      "attachments": [
+        {
+          "name": "★ 2025년 제2차 장애인 체험형 인턴 채용공고.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969890"
+        },
+        {
+          "name": "입사지원서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969891"
+        },
+        {
+          "name": "직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969892"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_287238",
+      "year": 2025,
+      "month": 6,
+      "company": "한국교통안전공단",
+      "title": "광주전남본부 2025년 제3차 기간제근로자 채용(통합)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=287238",
+      "location": "광주광역시, 전라남도",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2025-06-17",
+      "application_start": "2025-06-17",
+      "deadline": "2025-07-02",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 1명 (청년인턴_사무_장애), 전체 2명 중",
+      "competition_info": "청년인턴_사무_장애 1차 3명 응시 / 최종 1명 선발 (3:1)",
+      "work_period": "채용예정일(2025.08.05) ~ 10개월",
+      "salary_text": "공고문 참고",
+      "salary_monthly_krw": null,
+      "work_hours": "공고문 참고",
+      "selection_process": "서류(3배수) → 면접(1배수)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁(청년인턴_사무_장애) · 등록장애인(장애인고용촉진법 시행령 해당자)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세 이상 ~ 34세 이하 (제대군인 연장)",
+      "preferred_certs": "장애인 5% 가점, 취업지원대상자 5~10% 가점",
+      "duties": "청년인턴_사무_장애: 민원응대 등 사무행정 / 청년인턴_검사: 자동차검사",
+      "tips": [
+        "사무_장애 분야는 장애인 제한경쟁(1명)이므로 경쟁률이 낮아 지원 전략상 유리",
+        "온라인 접수만 가능하고 마감이 오전 10시이므로 서류·자기소개서를 미리 완성할 것",
+        "타 지역 통합채용과 중복 지원 여부·근무지(광주/전남) 배치 기준을 공고문에서 확인할 것"
+      ],
+      "attachments": [
+        {
+          "name": "1_채용공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969847"
+        },
+        {
+          "name": "2_직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969848"
+        },
+        {
+          "name": "3_기타서류.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2969849"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_287425",
+      "year": 2025,
+      "month": 6,
+      "company": "한국보훈복지의료공단",
+      "title": "[광주보훈병원] 2025년 하반기 체험형 청년인턴(장애인) 공개채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=287425",
+      "location": "광주광역시",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2025-06-19",
+      "application_start": "2025-06-19",
+      "deadline": "2025-06-29",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 8명 (전일제 4명·단시간 4명)",
+      "competition_info": "전일제 1차 6명 응시 / 최종 2명 선발 (3:1), 단시간 최종 0명 선발",
+      "work_period": "6개월 (2025.07.14~2026.01.13)",
+      "salary_text": "전일제 월 2,100,000원(세전) / 단시간 월 1,050,000원(세전)",
+      "salary_monthly_krw": 210,
+      "work_hours": "전일제 주5일 40시간 08:30~17:30 / 단시간 주5일 20시간 08:30~13:00",
+      "selection_process": "서류(자격요건 충족자 전원) → 면접(100%+가점) → 서류제출·신체검사 → 최종합격",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 별도채용 · 장애인고용촉진법상 등록장애인(중증/경증 무관)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세~34세",
+      "preferred_certs": "취업지원대상자(보훈) 가점, 공단 2년 이상 재직자 가점(장애인 가점은 제외)",
+      "duties": "진료보조 및 업무보조(전일제/단시간) 사무 지원",
+      "tips": [
+        "장애인 전용(별도) 체험형 인턴으로 장애인등록증 등 자격 증빙을 사전에 준비할 것",
+        "서류는 자격요건 충족자 전원 통과, 면접(100점+가점) 고득점 순이므로 NCS 기반 면접 대비가 핵심",
+        "전일제(월 210만원)와 단시간(월 105만원)은 근무시간·급여가 다르므로 본인 상황에 맞게 지원"
+      ],
+      "attachments": [
+        {
+          "name": "1. 2025년 하반기 체험형 청년인턴(장애인) 공개채용 공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2970786"
+        },
+        {
+          "name": "입사지원서 및 자기소개서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2970787"
+        },
+        {
+          "name": "3. 직무기술서(장애인).hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2970788"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_279808",
+      "year": 2024,
+      "month": 12,
+      "company": "한국주택금융공사",
+      "title": "2025년도 상반기 체험형 인턴 채용 (일반전형·장애인특별전형)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=279808",
+      "location": "전국 (일반전형: 부산 본사·서울·경기 등 17개 시·도, 장애인특별전형: 부산·대구·울산·경북·경남·제주·광주·대전·세종·충북·충남·전북·전남)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2024-12-27",
+      "application_start": "2024-12-27",
+      "deadline": "2025-01-10",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인특별전형 10명 (일반전형 173명, 전체 183명)",
+      "competition_info": "1차·최종 선발/응시 인원 공개 (예: 부산 본사 1차 85명 선발·560명 응시 → 최종 28명 선발·80명 응시, 최종 경쟁률 20:1)",
+      "work_period": "공고문 참고 (체험형 인턴)",
+      "salary_text": "공고문 참고",
+      "salary_monthly_krw": null,
+      "work_hours": "공고문 참고",
+      "selection_process": "서류전형(모집분야별 3배수) → 면접전형(1배수 및 예비합격자) → 최종합격",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인특별전형 운영 · 등록장애인(중증장애인 포함)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세~34세 (1990.01.11~2010.01.10 출생, 접수마감일 기준)",
+      "preferred_certs": "자격증·어학 우대 없음 (보훈대상자·장애인·사회적 배려대상자 가점, 채용예정 3명 이하 모집단위는 동점자 처리 시만 우대)",
+      "duties": "운영부점(본사·지사·종합금융센터) 주택금융 관련 일반직·계약직 업무 보조, 부점별 합격배수 운영",
+      "tips": [
+        "장애인은 일반전형과 분리된 '장애인특별전형'으로 총 10명을 선발하므로, 지원 시 장애인특별전형 트랙을 반드시 선택해야 한다.",
+        "모집분야(운영부점)별 합격배수를 운영해 중복지원이 불가하므로, 지사별 선발인원과 경쟁률(12:1~39:1)을 비교해 유리한 부점을 골라야 한다.",
+        "전형은 서류 3배수 → 면접 1배수로 필기시험은 없으며, 공사이해도·직무능력·의사표현력·책임감 중심 면접 대비가 필요하다."
+      ],
+      "attachments": [
+        {
+          "name": "붙임1. 채용공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2917291"
+        },
+        {
+          "name": "붙임2. 입사지원서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2917292"
+        },
+        {
+          "name": "붙임3. 직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2917293"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_285155",
+      "year": 2024,
+      "month": 12,
+      "company": "한국식품안전관리인증원",
+      "title": "2025년 제1차 체험형인턴 및 계약직직원 채용 (장애인 제한경쟁 포함)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=285155",
+      "location": "충북 청주시 흥덕구(본원)·서울 송파구·부산 사상구 등 7개 지역",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2024-12-24",
+      "application_start": "2024-12-24",
+      "deadline": "2025-01-02",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 2명 (전체 42명 중)",
+      "competition_info": "미공개",
+      "work_period": "약 9개월 (2025.01.20~2025.10.17)",
+      "salary_text": "기본급 월 786,110원 + 복지비 37,500원",
+      "salary_monthly_krw": 79,
+      "work_hours": "1일 3시간(근무시간 협의), 주 5일",
+      "selection_process": "서류전형(3배수) → 면접시험",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 등록장애인(장애인고용촉진법)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "연령 제한 없음",
+      "preferred_certs": "명시 없음",
+      "duties": "시험검사팀 실험실 업무보조로 실험기구 세척·정비 및 실험실 위생관리를 담당.",
+      "tips": [
+        "장애인 제한경쟁은 학력 제한이 없어 경력·자격보다 직무 적합성과 자기소개서가 중요.",
+        "단시간(1일 3시간) 근무로 급여가 낮은 대신 진입장벽이 낮으니 실무 경험용으로 활용 가능.",
+        "임용일(1.20) 즉시 근무 가능해야 하므로 일정 확인 필수."
+      ],
+      "attachments": [
+        {
+          "name": "2025년 제1차 체험형인턴 및 계약직직원 채용 공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2958452"
+        },
+        {
+          "name": "입사지원서.zip",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2958453"
+        },
+        {
+          "name": "직무기술서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2958454"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_279699",
+      "year": 2024,
+      "month": 12,
+      "company": "한국공예디자인문화진흥원",
+      "title": "2025년 제1차 신규직원(계약직) 채용 (장애인제한경쟁·체험형청년인턴 포함)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=279699",
+      "location": "서울",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2024-12-23",
+      "application_start": "2024-12-23",
+      "deadline": "2025-01-09",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 1명 (전체 17명 중)",
+      "competition_info": "1차 5명 선발 / 20명 응시, 최종 1명 선발 (20:1)",
+      "work_period": "채용일로부터 ~ 2025.12.31",
+      "salary_text": "월 2,754,750원 (수당 별도)",
+      "salary_monthly_krw": 275,
+      "work_hours": "공고문 참고 (전일제 추정)",
+      "selection_process": "서류전형 → 면접전형 → 인사위원회",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 등록장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "연령 제한 없음 (체험형 청년인턴은 만 15~34세)",
+      "preferred_certs": "채용직무 관련 전공, 관련 기관·업무 경력, 엑셀·PPT·HWP 활용, 전시·행사 운영 경험",
+      "duties": "공공디자인 종합홍보, 사업 운영 및 행정업무 지원 등 문화예술행정 지원.",
+      "tips": [
+        "장애인 제한경쟁은 1명 선발에 20:1 경쟁으로 치열하니 직무 관련 전공·경력 어필이 핵심.",
+        "블라인드 채용으로 학교·가족관계 기재 금지, 직무 경험 중심으로 자기소개서 작성.",
+        "분야별 중복지원 불가하므로 지원 분야를 신중히 선택."
+      ],
+      "attachments": [
+        {
+          "name": "한국공예디자인문화진흥원_2025년 제1차 신규직원(계약직) 채용 공고문(직무기술서 포함).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2916585"
+        },
+        {
+          "name": "한국공예디자인문화진흥원 입사지원서양식-2025년 1차 채용.jpg",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2916593"
+        },
+        {
+          "name": "한국공예디자인문화진흥원_2025년 제1차 신규직원(계약직) 채용 공고문(직무기술서 포함).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2916587"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_279921",
+      "year": 2024,
+      "month": 12,
+      "company": "주택도시보증공사",
+      "title": "2025년 상반기 주택도시보증공사 체험형 청년인턴 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=279921",
+      "location": "전국(서울·인천·대전·부산·광주·경기·충북)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2024-12-31",
+      "application_start": "2024-12-31",
+      "deadline": "2025-01-13",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 2명 (전체 85명 중, 사회형평전형)",
+      "competition_info": "일반전형 표 일부 공개(금융사업-서울 1차 327명 응시→30명 선발, 최종 30명→14명) / 장애 부문 미공개",
+      "work_period": "6개월 (2025.02.14~2025.08.13)",
+      "salary_text": "월 2,100,000원 (세전, 4대보험 가입)",
+      "salary_monthly_krw": 210,
+      "work_hours": "주 5일, 1일 8시간 (주 40시간)",
+      "selection_process": "서류전형(2배수) → 면접전형(1배수, NCS 기반 역량면접)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 「장애인고용촉진 및 직업재활법」에 따른 장애인 (사회형평전형 장애 부문 별도 선발)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세 이상 만 34세 이하 (제대군인 최대 만 37세)",
+      "preferred_certs": "명시 없음 (장애·보훈 등 서류·면접 가점)",
+      "duties": "보증상품 상담·홍보·서류안내 등 업무보조, 보증사후관리 관련 사업장 현장점검 지원, 채권관리 서류접수·상담지원 등 부서별 업무보조",
+      "tips": [
+        "장애 전형은 희망 직무·근무지 내 부서 배치로, 지역 선택이 당락에 영향을 줄 수 있습니다.",
+        "상반기(2월 입사)·하반기(8월 입사)로 나뉘어 진행되니 졸업 시기와 맞춰 지원 시기를 정하세요.",
+        "직무능력 기반 자기소개서(100점) 비중이 커 금융·보증 직무 이해도를 구체적으로 서술하세요."
+      ],
+      "attachments": [
+        {
+          "name": "채용공고문(공시용).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2917982"
+        },
+        {
+          "name": "입사지원서(공시용).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2917975"
+        },
+        {
+          "name": "직무기술서(공시용).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2917976"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_280736",
+      "year": 2024,
+      "month": 12,
+      "company": "한국조폐공사",
+      "title": "2025년도 사회형평적 체험형인턴(장애인·자립준비청년) 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=280736",
+      "location": "서울, 대전, 충남 부여, 경북 경산",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2024-12-16",
+      "application_start": "2024-12-16",
+      "deadline": "2024-12-30",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 7명 (자립준비청년 2명, 총 9명)",
+      "competition_info": "장애인 1차 14명 선발/24명 응시 → 최종 7명 선발/11명 응시 (최종 3.43:1)",
+      "work_period": "8개월 (2025.02경 임용, 경영여건에 따라 최대 2개월 연장 가능)",
+      "salary_text": "기본월봉 세전 약 201만원 (연봉외급여·성과연봉 별도)",
+      "salary_monthly_krw": 201,
+      "work_hours": "주 5일, 1일 8시간 (주 40시간)",
+      "selection_process": "1차 서류(자기소개서 평가, 2배수) → 2차 조직적합성 면접(1배수)",
+      "has_written_test": false,
+      "regular_bonus": "인턴 수료 시 수료증 발급, 향후 신입직원(채용형인턴) 입사지원 시 가점 부여 예정",
+      "has_regular_bonus": true,
+      "disability_condition": "장애인 분야 별도 선발 · 장애인고용촉진법상 장애인(중증·경증 무관)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 34세 이하 (접수마감일 기준)",
+      "preferred_certs": "우대 자격증 명시 없음 (취업지원대상자 5~10%, 기초수급·한부모·북한이탈·다문화 3%, 자립준비청년 3% 가점)",
+      "duties": "PR Manager, 우물지기(우편·물품관리), 사무보조, 전산보조, 연구보조 등 기관별 지원 업무",
+      "tips": [
+        "장애인·자립준비청년 분야로 명확히 구분 모집되므로 본인 해당 분야로 지원해야 하며 분야 간 중복지원 불가",
+        "자기소개서 평가(2배수)→면접(1배수) 구조로 자기소개서에서 적극성·책임의식·지원동기를 구체적으로 서술",
+        "희망 근무지(서울·대전·부여·경산)를 지원서에 기재하되 여건상 다른 근무지 배치 가능성 고려"
+      ],
+      "attachments": [
+        {
+          "name": "2025년도 사회형평적 체험형인턴(장애인·자립준비청년) 채용 공고(붙임 포함).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2924743"
+        },
+        {
+          "name": "(붙임4) 입사지원서 및 자기소개서.zip",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2924744"
+        },
+        {
+          "name": "(붙임1) 직무설명자료.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2924745"
+        },
+        {
+          "name": "(붙임5) 개인정보 수집 이용 동의서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2924746"
+        },
+        {
+          "name": "(붙임6) 채용서류 반환청구서 양식.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2924747"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_279629",
+      "year": 2024,
+      "month": 12,
+      "company": "한국전력공사",
+      "title": "2025년도 장애인 체육선수 인턴 모집",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=279629",
+      "location": "광주광역시·전라남도",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2024-12-19",
+      "application_start": "2024-12-19",
+      "deadline": "2025-01-02",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 60명 (광주 30명, 전남 30명)",
+      "competition_info": "광주 최종 29명 선발 / 37명 응시(1.28:1), 전남 30명 선발 / 36명 응시(1.20:1)",
+      "work_period": "12개월 (2025.01.23~2026.01.22, 재계약 가능)",
+      "salary_text": "일급 80,240원 (세전, 일 8시간 기준)",
+      "salary_monthly_krw": 174,
+      "work_hours": "8시간/일, 주 5일 (휴게 1시간 별도)",
+      "selection_process": "서류전형(단일, 1배수) — 서류평가 100점 + 가점",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음 (근무기간 내 평가에 따라 재계약 가능)",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 전용 · 등록장애인 + 광주/전남 장애인체육회 선수 등록자",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "연령 제한 없음",
+      "preferred_certs": "취업지원대상자(국가유공자 등) 평가항목별 5~10% 가점",
+      "duties": "종목별 훈련 참가 및 역량 강화, 전국대회 등 주요 대회 참가, 대회 출전 홍보.",
+      "tips": [
+        "해당 지역 장애인체육회 선수 등록이 필수 요건이므로 마감일 기준 등록 여부 먼저 확인.",
+        "경쟁률이 낮아(약 1.2:1) 선수 경력·대회 성적을 갖춘 장애인 선수에게 진입 기회가 큼.",
+        "12개월 장기 인턴으로 재계약 가능성이 있어 체육·행정 경력 축적에 유리."
+      ],
+      "attachments": [
+        {
+          "name": "2025년 장애인 체육선수 인턴 모집공고문_게시.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2916043"
+        },
+        {
+          "name": "★ 입사지원서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2916044"
+        },
+        {
+          "name": "★ 직무기술서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2916045"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_285109",
+      "year": 2024,
+      "month": 6,
+      "company": "한국문화정보원",
+      "title": "(수정) 2024년 상반기 제3차 직원채용(비정규직 및 체험형인턴)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=285109",
+      "location": "서울 마포구 월드컵북로 400",
+      "distance_zone": "인접 출퇴근",
+      "distance_rank": 2,
+      "is_remote": false,
+      "posted_date": "2024-06-24",
+      "application_start": "2024-06-24",
+      "deadline": "2024-07-09",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 체험형인턴 1명 (전체 5명 중)",
+      "competition_info": "체험형인턴_E 1차 1명 응시 / 최종 0명 선발 (0:1)",
+      "work_period": "채용일 ~ 6개월까지",
+      "salary_text": "월 207만원 (세전)",
+      "salary_monthly_krw": 207,
+      "work_hours": "주 5일 8시간 (09:00~18:00)",
+      "selection_process": "서류전형(5배수) → 면접전형(3배수)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음 (계약종료 후 연장·전환 없음)",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 등록장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 34세 이하",
+      "preferred_certs": "국가보훈(5~10점)·비수도권 지역인재(2점) 가점 / 장애인 제한경쟁은 장애인 가산점 미부여",
+      "duties": "문화정보사업 업무 지원(공공저작물 관련 업무 지원)",
+      "tips": [
+        "체험형인턴_E는 장애인 제한경쟁으로 등록장애인만 지원 가능하며 장애인 가산점은 별도로 부여되지 않는다.",
+        "서류 5배수→면접 3배수, 6개월 계약으로 정규직 전환·기간연장이 없음을 유의하라.",
+        "월 207만원 세전·만 34세 이하·학력무관이므로 공공저작물·문화데이터 업무 경험을 강조하라."
+      ],
+      "attachments": [
+        {
+          "name": "붙임2_2024년도 상반기 제3차 직원채용 공고문.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2958213"
+        },
+        {
+          "name": "2024년 상반기 제3차 직원채용 입사지원서.zip",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2958214"
+        },
+        {
+          "name": "채용서류 반환청구서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2958215"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_272903",
+      "year": 2024,
+      "month": 6,
+      "company": "한국가스안전공사",
+      "title": "2024년 제3차 체험형인턴(장애인·청년) 채용 - 가스안전 구축지원",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=272903",
+      "location": "재택근무(장애인인턴) · 충북 음성군 본사(청년인턴)",
+      "distance_zone": "재택근무",
+      "distance_rank": 3,
+      "is_remote": true,
+      "posted_date": "2024-06-27",
+      "application_start": "2024-07-05",
+      "deadline": "2024-07-12",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인인턴 34명 (전체 36명 중, 청년인턴 2명 별도)",
+      "competition_info": "장애인인턴 1차 36명 응시 / 최종 24명 선발 (최종 경쟁률 1.5:1)",
+      "work_period": "약 6.5개월 (2024.08.12~2025.02.28)",
+      "salary_text": "장애인인턴 약 113만원 (청년인턴 약 216만원, 세전·4대보험 및 중식비 포함)",
+      "salary_monthly_krw": 113,
+      "work_hours": "주 5일, 1일 4시간 (09:00~18:00 중 4시간 선택, 공사와 협의 필수)",
+      "selection_process": "서류평가(정량20+정성80, 3배수) → 면접시험(화상, 1배수) → 최종합격",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음 (근로기간 만료 후 자동 소멸, 정규직 전환·계약연장 불가)",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인인턴 별도 모집 · 장애인고용촉진법 시행령 제3조 장애인, 공사 정년(만60세) 미만",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 60세 미만 (장애인인턴) / 만 15~34세 (청년인턴)",
+      "preferred_certs": "한국사능력검정 1·2·3급, 컴퓨터활용능력 1·2·3급, 정보처리기사·산업기사, MOS, ITQ A등급",
+      "duties": "장애인인턴은 재택으로 빅데이터 자료 수집 및 구축(가스안전 구축지원) 업무 수행.",
+      "tips": [
+        "장애인인턴은 재택근무(주 5일 4시간)로 진행되며 자택 컴퓨터 활용이 가능해야 하므로, 지원 전 근무환경을 확인해야 한다.",
+        "서류 정량평가에서 한국사·컴퓨터활용능력 자격증이 최대 20점을 차지하므로 자격증 취득이 서류 통과에 결정적이다.",
+        "정규직 전환은 불가하지만 정년(60세) 미만 장애인 누구나 지원 가능하고 장애인인턴 경험자도 재지원할 수 있어 진입장벽이 낮다."
+      ],
+      "attachments": [
+        {
+          "name": "[공고문] 2024년 제3차 체험형인턴 채용.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2881010"
+        },
+        {
+          "name": "[입사지원서] 2024년 제3차 체험형인턴 채용.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2881011"
+        },
+        {
+          "name": "[직무기술서] 2024년 제3차 체험형인턴 채용.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2881012"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_285420",
+      "year": 2024,
+      "month": 6,
+      "company": "한국과학창의재단",
+      "title": "2024년 위촉직 및 체험형 청년인턴 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=285420",
+      "location": "서울",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2024-06-19",
+      "application_start": "2024-06-19",
+      "deadline": "2024-07-04",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 1명 (전체 12명 중, 위촉직 6명·체험형인턴 6명)",
+      "competition_info": "위촉직 1분야(장애인 제한) 1차 3명 선발/5명 응시, 최종 1명 선발/3명 응시 (최종 5:1)",
+      "work_period": "체험형 청년인턴 3개월 / 위촉직 1년 (육아휴직 대체)",
+      "salary_text": "체험형 청년인턴 학사 220만원·석사 240만원·박사 260만원/월 (위촉직 내규)",
+      "salary_monthly_krw": 220,
+      "work_hours": "주 5일, 1일 8시간",
+      "selection_process": "서류전형(3배수) → 종합면접 → 서류검증 → 최종합격",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "위촉직 1분야 장애인 제한경쟁 (「장애인복지법」상 등록장애인)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "체험형 청년인턴 만 15세~34세 이하 / 위촉직 정년 미도달",
+      "preferred_certs": "취업지원대상자(5~10점)·장애인(5점) 모든 전형 가점, 청년·공공기관 청년인턴 경험자·경력단절여성(위촉직만 2점)",
+      "duties": "재단 사업 및 경영 전 분야 (사업 기획·운영, 과제 선정·협약·평가, 콘텐츠 기획, 예·결산·인사 등 경영지원)",
+      "tips": [
+        "위촉직 1분야(장애인 제한)는 등록장애인만 지원 가능하며 경쟁률 5:1로 상대적으로 낮음",
+        "체험형 청년인턴은 3개월 단기·학사 220만원으로 정규직 전환 전제가 아님",
+        "취업지원대상자·장애인은 전 전형 5점, 청년·인턴경험·경력단절여성은 위촉직만 2점 가점"
+      ],
+      "attachments": [
+        {
+          "name": "2024년 한국과학창의재단 위촉직 및 체험형청년인턴 채용 공고문_F.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2959652"
+        },
+        {
+          "name": "2024년 한국과학창의재단 표준 입사지원서.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2959653"
+        },
+        {
+          "name": "2024년 한국과학창의재단 위촉직 및 체험형청년인턴 채용 직무기술서_F.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2959654"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "alio_intern_272687",
+      "year": 2024,
+      "month": 6,
+      "company": "근로복지공단 안산병원",
+      "title": "[안산병원] 청년(체험형)인턴 채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=272687",
+      "location": "경기 안산시 상록구",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2024-06-20",
+      "application_start": "2024-06-20",
+      "deadline": "2024-06-27",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인전형 5명 (전체 8명 중 일반 3명·장애인 5명)",
+      "competition_info": "장애인전형 1차 0명 응시·0명 선발 / 최종 0명 선발 (0:1)",
+      "work_period": "6개월 (2024.07.11~, 장애인전형 최대 11개월 연장 가능)",
+      "salary_text": "월 1,689천원 수준 (세전, 사무원 1일 6시간 기준·기본급·식대 포함)",
+      "salary_monthly_krw": 169,
+      "work_hours": "주 5일, 1일 4시간 또는 6시간 시간선택제",
+      "selection_process": "서류전형(일반 3배수, 장애인전형 자격자 전원 합격) → 면접전형",
+      "has_written_test": false,
+      "regular_bonus": "우수인턴 근무자 추천서 발급 시 정규직 신규직원 채용 우대",
+      "has_regular_bonus": true,
+      "disability_condition": "장애인전형 · 장애인고용촉진 및 직업재활법 시행령 제3조에 따른 장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세~34세 (제대군인 복무기간에 따라 상한 연장)",
+      "preferred_certs": "사무원 일반전형은 전산·전문·한국사·국어 자격 정량평가, 장애인전형은 자격기준 해당자 전원 서류 합격",
+      "duties": "사무지원, 의료지원, 병동지원, 시설 및 환경 업무지원 등",
+      "tips": [
+        "장애인전형은 서류전형 자격기준 해당자 전원이 합격하므로 장애인전형 지원이 유리합니다.",
+        "일반전형 사무원은 전산·전문·한국사·국어 자격 정량평가가 당락을 좌우합니다.",
+        "우수인턴 추천서를 받으면 정규직 신규채용에서 우대되므로 근무평가를 관리하세요."
+      ],
+      "attachments": [
+        {
+          "name": "240620 [안산병원] 24년도상반기청년(체험형)인턴 채용 공고문.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2879872"
+        },
+        {
+          "name": "240620 [안산병원] 24년도상반기청년(체험형)인턴 채용 응시원서등.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2879873"
+        },
+        {
+          "name": "240620 [안산병원] 24년도상반기청년(체험형)인턴 채용 직무기술서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2879874"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    }
+  ]
+}

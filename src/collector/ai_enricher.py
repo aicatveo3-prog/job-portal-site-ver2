@@ -104,6 +104,8 @@ def _infer_employment_type(emp_raw: str, title: str, text: str) -> str:
     combined = f"{emp_raw} {title} {text[:1000]}"
     if any(k in combined for k in ("장애인일자리사업", "복지일자리", "행정도우미", "공공일자리")):
         return "공공일자리"
+    if "인턴" in f"{emp_raw} {title}":
+        return "인턴"
     if "정규직" in combined and "비정규직" not in combined:
         return "정규직"
     if "무기계약" in combined or "공무직" in combined:
@@ -247,6 +249,8 @@ def rule_based_enrich(raw: RawJob, collected_at: str) -> EnrichedJob:
         tags.append(f"#{org_type}")
     if disability_type in ("장애인만 채용", "공공 제한경쟁"):
         tags.append(f"#{disability_type.replace(' ', '')}")
+    if "체험형" in f"{title} {raw.employment_raw}" and "인턴" in f"{title} {raw.employment_raw} {emp_type}":
+        tags.append("#체험형인턴")
     if any(k in f"{title} {text[:1200]}" for k in ("경력무관", "신입", "초보")):
         tags.append("#초보가능")
     if residency:
@@ -366,10 +370,10 @@ def _call_opencode_batch(batch: List[RawJob]) -> Optional[List[dict]]:
         "- work_hours: 문자열 (예: \"주 5일, 일 4시간 (단시간)\", \"주 5일 09:00~18:00 (전일제)\")\n"
         "- is_part_time: boolean (일 6시간 이하 단시간/시간제 여부)\n"
         "- is_remote: boolean (재택근무/원격근무 가능 여부)\n"
-        "- employment_type: 다음 중 하나 [\"정규직\", \"계약직\", \"무기계약직\", \"인턴\", \"공공일자리\", \"시간제\", \"상세 참고\"]\n"
-        "- contract_period: 문자열 (구체적 계약기간. 예: \"정규직 (기간 제한 없음)\", \"12개월 (2027.01~2027.12)\", \"3개월 (정규직 전환 검토)\", \"상세 참고\")\n"
+        "- employment_type: 다음 중 하나 [\"정규직\", \"계약직\", \"무기계약직\", \"인턴\", \"공공일자리\", \"시간제\", \"상세 참고\"] (청년인턴/체험형 인턴은 반드시 \"인턴\"으로 분류)\n"
+        "- contract_period: 문자열 (구체적 계약기간. 예: \"정규직 (기간 제한 없음)\", \"12개월 (2027.01~2027.12)\", \"3개월 (정규직 전환 검토)\", \"6개월 (체험형 청년인턴)\", \"상세 참고\")\n"
         "- contract_category: 다음 중 하나 [\"정규·무기계약\", \"1년 이상\", \"6개월~1년\", \"6개월 미만\", \"상세 참고\"]\n"
-        "- disability_type: 다음 중 하나 [\"장애인만 채용\", \"공공 제한경쟁\", \"병행채용\", \"장애인 우대\", \"장애인 채용\"]\n"
+        "- disability_type: 다음 중 하나 [\"장애인만 채용\", \"공공 제한경쟁\", \"병행채용\", \"장애인 우대\", \"장애인 채용\"] (장애인 제한경쟁/장애인 별도전형/장애인 부문 모집이면 반드시 \"공공 제한경쟁\" 또는 \"장애인만 채용\"으로 분류)\n"
         "- disability_severity: 다음 중 하나 [\"중증·경증 무관\", \"중증만 가능\", \"경증만 가능\", \"중증 우대\", \"상세 확인\"] (본문에 중증만/심한장애인만 제한이 있으면 \"중증만 가능\", 경증만 가능이면 \"경증만 가능\", 중증 우대면 \"중증 우대\", 등록장애인 전반/제한없음이면 \"중증·경증 무관\")\n"
         "- disability_detail: 문자열 (우대 장애유형·세부조건 등, 없으면 빈 문자열)\n"
         "- residency_restriction: 문자열 (예: \"서울시 거주자 한정\" 처럼 특정 지자체 거주 제한이 있으면 명시, 없으면 빈 문자열)\n"
