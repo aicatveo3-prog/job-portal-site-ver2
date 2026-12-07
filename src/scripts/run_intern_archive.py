@@ -15,17 +15,17 @@ import config
 from collector.intern_archive import run_intern_archive_collection
 
 
-def _auto_git_push(matched_count: int) -> None:
+def _auto_git_push(matched_count: int, years: int = 5) -> None:
     if not config.AUTO_GIT_PUSH:
         return
     try:
         subprocess.run(
-            ["git", "add", "docs/", "src/", "관리도구/"],
+            ["git", "add", "-A", "docs/", "src/", "관리도구/"],
             cwd=str(config.ROOT_DIR),
             check=True,
             capture_output=True,
         )
-        msg = f"data: update 3-year youth intern archive ({datetime.now().strftime('%Y-%m-%d')}, {matched_count} items)"
+        msg = f"data: update {years}-year youth intern archive ({datetime.now().strftime('%Y-%m-%d')}, {matched_count} items)"
         c = subprocess.run(
             ["git", "commit", "-m", msg],
             cwd=str(config.ROOT_DIR),
@@ -56,16 +56,16 @@ def _auto_git_push(matched_count: int) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="수도권 장애인제한경쟁 청년체험형 인턴 3년치 DeepSeek 심층 수집기"
+        description="수도권 장애인제한경쟁 청년체험형 인턴 5년치 DeepSeek 심층 수집기"
     )
-    parser.add_argument("--years", type=int, default=3, help="수집 연수 (기본 3년)")
+    parser.add_argument("--years", type=int, default=5, help="수집 연수 (기본 5년)")
     parser.add_argument("--no-ai", action="store_true", help="AI 없이 규칙 기반으로만 수집")
     parser.add_argument("--no-push", action="store_true", help="GitHub 자동 푸시 생략")
     args = parser.parse_args()
 
     res = run_intern_archive_collection(years=args.years, use_ai=not args.no_ai)
     if not args.no_push:
-        _auto_git_push(res.get("total_matched", 0))
+        _auto_git_push(res.get("total_matched", 0), years=args.years)
     return 0
 
 

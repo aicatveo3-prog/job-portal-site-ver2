@@ -129,6 +129,19 @@ def classify_distance_zone(location: str, text: str = "") -> tuple[str, int, boo
         k in combined for k in ("재택근무", "재택 가능", "재택가능", "풀재택", "완전 재택", "원격근무")
     )
 
+    # 비수도권 광역시/도가 단독 명시되어 있고 서울·경기·고양·수도권·전국 언급 및 복수지역('외 N') 표기가 없는 경우,
+    # '중구'(대전/부산/울산 중구), '강서'(부산 강서구), '화정'(광주 화정동) 등의 동명이인 오분류 방지
+    non_target_regions = (
+        "부산", "대구", "광주", "대전", "울산", "세종", "강원", "충북", "충남",
+        "전북", "전남", "경북", "경남", "제주", "경상", "전라", "충청",
+    )
+    has_explicit_target_metro = any(
+        k in loc for k in ("서울", "경기", "고양", "수도권", "전국", "지역무관", "재택", "원격")
+    )
+    is_multi_region_abbrev = bool(re.search(r"외\s*\d+", loc))
+    if loc and any(nt in loc for nt in non_target_regions) and not has_explicit_target_metro and not is_multi_region_abbrev:
+        return ("재택근무" if is_remote else "전국/기타", 3 if is_remote else 6, is_remote)
+
     if any(k in loc for k in config.GOYANG_KEYWORDS):
         return ("고양시 관내", 1, is_remote)
     if is_remote and (not loc or any(k in loc for k in ("재택", "원격", "무관", "전국"))):

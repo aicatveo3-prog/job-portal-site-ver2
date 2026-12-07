@@ -3,11 +3,13 @@ from __future__ import annotations
 import io
 import re
 import struct
+import threading
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
-from typing import List, Tuple
+from typing import Dict, List, Tuple
 from urllib.parse import urljoin
 
 import httpx
@@ -15,6 +17,10 @@ from bs4 import BeautifulSoup
 
 from collector.base import clean_text
 
+_PDF_LOCK = threading.Lock()
+_HOST_STATE_LOCK = threading.Lock()
+_HOST_FAIL_STREAK: Dict[str, int] = {}
+_HOST_COOLDOWN_UNTIL: Dict[str, float] = {}
 MAX_FILE_BYTES = 8 * 1024 * 1024  # 8MB 제한
 
 DOC_EXTS = (".pdf", ".hwp", ".hwpx", ".docx", ".doc", ".zip")
@@ -152,13 +158,15 @@ def _extract_pdf_text(data: bytes, max_chars: int = 3500) -> str:
         import pymupdf
 
         parts: List[str] = []
-        with pymupdf.open(stream=data, filetype="pdf") as doc:
-            for page_idx in range(min(len(doc), 5)):
-                txt = doc[page_idx].get_text("text") or ""
-                if txt.strip():
-                    parts.append(txt)
-                if sum(len(p) for p in parts) >= max_chars:
-                    break
+        # MuPDF C 라이브러리는 스레드 안전하지 않으므로 락으로 보호 (병렬 수집 시 데드락 방지)
+        with _PDF_LOCK:
+            with pymupdf.open(stream=data, filetype="pdf") as doc:
+                for page_idx in range(min(len(doc), 5)):
+                    txt = doc[page_idx].get_text("text") or ""
+                    if txt.strip():
+                        parts.append(txt)
+                    if sum(len(p) for p in parts) >= max_chars:
+                        break
         return clean_text("\n".join(parts))[:max_chars]
     except Exception:
         try:
@@ -399,22 +407,42 @@ def collect_and_read_attachments(
         if score <= -8 and any(k in att["name"] for k in ("동의서", "이력서", "서식", "양식")) and "공고" not in att["name"]:
             continue
 
-        try:
-            resp = client.get(
-                att["url"],
-                headers={"Referer": base_url},
-                timeout=12.0,
-            )
-            if resp.status_code != 200:
-                continue
-            ct = (resp.headers.get("content-type") or "").lower()
-            if "text/html" in ct:
-                continue
-            data = resp.content
-            if not data or len(data) > MAX_FILE_BYTES:
+        host = urllib.parse.urlparse(att["url"]).netloc.lower()
+        now = time.time()
+        with _HOST_STATE_LOCK:
+            if _HOST_COOLDOWN_UNTIL.get(host, 0.0) > now:
                 continue
 
-            real_name = _parse_filename_from_headers(resp.headers, att["name"], att["url"])
+        try:
+            with client.stream(
+                "GET",
+                att["url"],
+                headers={"Referer": base_url},
+                timeout=httpx.Timeout(10.0, connect=4.0),
+            ) as resp:
+                with _HOST_STATE_LOCK:
+                    _HOST_FAIL_STREAK[host] = 0
+                if resp.status_code != 200:
+                    continue
+                ct = (resp.headers.get("content-type") or "").lower()
+                if "text/html" in ct:
+                    continue
+                cl = resp.headers.get("content-length")
+                if cl and cl.isdigit() and int(cl) > MAX_FILE_BYTES:
+                    continue
+                chunks = bytearray()
+                too_big = False
+                for chunk in resp.iter_bytes(65536):
+                    chunks.extend(chunk)
+                    if len(chunks) > MAX_FILE_BYTES:
+                        too_big = True
+                        break
+                if too_big or not chunks:
+                    continue
+                data = bytes(chunks)
+                headers = resp.headers
+
+            real_name = _parse_filename_from_headers(headers, att["name"], att["url"])
             if real_name and (att["name"].startswith("첨부파일") or len(real_name) > len(att["name"])):
                 links[orig_idx]["name"] = real_name[:120]
 
@@ -427,6 +455,14 @@ def collect_and_read_attachments(
             if len(txt) >= 60:
                 extracted_blocks.append(f"[첨부 공고문: {links[orig_idx]['name']}]\n{txt}")
                 read_cnt += 1
+        except (httpx.ConnectTimeout, httpx.ConnectError):
+            with _HOST_STATE_LOCK:
+                streak = _HOST_FAIL_STREAK.get(host, 0) + 1
+                _HOST_FAIL_STREAK[host] = streak
+                if streak >= 2:
+                    _HOST_COOLDOWN_UNTIL[host] = time.time() + 120.0
+                    _HOST_FAIL_STREAK[host] = 0
+            continue
         except Exception:
             continue
 

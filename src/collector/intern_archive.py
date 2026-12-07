@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta
@@ -14,7 +15,7 @@ from bs4 import BeautifulSoup
 
 import config
 from collector.ai_enricher import _extract_json_array, _find_opencode_bin
-from collector.attachments import collect_and_read_attachments
+from collector.attachments import collect_and_read_attachments, extract_attachment_links
 from collector.base import (
     classify_distance_zone,
     clean_text,
@@ -30,34 +31,31 @@ from collector.base import (
 LIST_URL = "https://job.alio.go.kr/recruit.do"
 
 
-def _build_half_year_windows(years: int = 3) -> List[Tuple[str, str]]:
-    """최근 N년을 6개월 단위(최신순)로 분할한 (s_date, e_date) 목록 반환."""
+def _build_year_windows(years: int = 5) -> List[Tuple[int, str, str]]:
+    """최근 N년을 연도 단위(최신순)로 분할한 (year, s_date, e_date) 목록 반환."""
     today = date.today()
     start_year = today.year - max(1, years) + 1
-    windows: List[Tuple[str, str]] = []
+    windows: List[Tuple[int, str, str]] = []
     for yr in range(today.year, start_year - 1, -1):
-        # 하반기 (7/1 ~ 12/31 또는 오늘)
-        h2_start = date(yr, 7, 1)
-        h2_end = min(date(yr, 12, 31), today)
-        if h2_start <= today:
-            windows.append((h2_start.strftime("%Y.%m.%d"), h2_end.strftime("%Y.%m.%d")))
-        # 상반기 (1/1 ~ 6/30 또는 오늘)
-        h1_start = date(yr, 1, 1)
-        h1_end = min(date(yr, 6, 30), today)
-        if h1_start <= today:
-            windows.append((h1_start.strftime("%Y.%m.%d"), h1_end.strftime("%Y.%m.%d")))
+        y_start = date(yr, 1, 1)
+        y_end = min(date(yr, 12, 31), today)
+        if y_start <= today:
+            windows.append((yr, y_start.strftime("%Y.%m.%d"), y_end.strftime("%Y.%m.%d")))
     return windows
 
 
-def _is_list_intern_candidate(title: str, emp_raw: str) -> bool:
-    """목록 단계에서 청년/체험형 인턴 후보만 빠르게 선별 (상세 페이지 요청 95% 절감)."""
+def _is_list_intern_candidate(title: str, emp_raw: str, from_work_type_filter: bool = True) -> bool:
+    """목록 단계에서 청년/체험형 인턴 후보 선별."""
     t = title or ""
     e = emp_raw or ""
     combined = f"{t} {e}"
-    if "인턴" not in combined and "체험형" not in combined:
+    # 순수 채용형/채용연계형 인턴은 제외 (체험형과 병기되거나 '외 N' 통합채용은 통과)
+    if ("채용형" in e or "채용형 인턴" in t or "채용연계" in t) and "체험형" not in combined and "외" not in e:
         return False
-    # 순수 채용형/채용연계형 인턴은 목록 단계에서 제외 (체험형과 병기된 공고는 통과)
-    if ("채용형" in e or "채용형 인턴" in t or "채용연계" in t) and "체험형" not in combined:
+    if from_work_type_filter:
+        # 잡알리오 work_type=R1060(청년인턴 체험형)으로 조회된 경우 통합채용('비정규직 외 1')도 포함
+        return ("인턴" in combined) or ("체험형" in combined) or ("외" in e)
+    if "인턴" not in combined and "체험형" not in combined:
         return False
     return True
 
@@ -91,134 +89,252 @@ def _save_archive_cache(cache: Dict[str, dict]) -> None:
         pass
 
 
-def collect_alio_intern_candidates(
-    years: int = 3,
-    max_pages_per_window: int = 45,
+def _index_cache_by_idx(cache: Dict[str, dict]) -> Dict[str, dict]:
+    by_idx: Dict[str, dict] = {}
+    for k, v in cache.items():
+        if isinstance(v, dict) and k.startswith("v1_"):
+            parts = k.split("_", 2)
+            if len(parts) >= 3 and parts[1]:
+                by_idx[parts[1]] = v
+    return by_idx
+
+
+def _has_restricted_signal(title: str, raw_text: str, att_names: str = "") -> bool:
+    """상세 본문(우대내용 가점 섹션 제외) + 제목 + 첨부파일명에 장애인 제한경쟁/별도전형 신호가 있는지 확인.
+    (단순 '한국장애인고용공단' 기관명이나 '우대조건/우대내용'의 5~10% 가점 문구만 있는 일반 공고를 고속 제외)
+    """
+    body = (raw_text or "")[:6500]
+    # ALIO 상세 페이지의 '우대조건' / '우대내용' 섹션(일반 가점 보일러플레이트)만 임시 제거
+    body_no_pref = re.sub(r"우대조건[\s\S]{0,160}?(?=채용기간|등록일|응시자격)", " ", body)
+    body_no_pref = re.sub(r"우대내용[\s\S]{0,1800}?(?=전형절차|전형방법|제출서류|접수방법|\[첨부|$)", " ", body_no_pref)
+
+    sample = f"{title or ''}\n{att_names or ''}\n{body_no_pref}"
+    # 기관명 보일러플레이트 제거
+    cleaned = re.sub(r"한국장애인고용공단|장애인고용공단", " ", sample)
+    return bool(re.search(r"장애|사회\s*형평|제한\s*경쟁", cleaned))
+
+
+def _fetch_detail_batch(
+    cands: List[dict],
+    log_fn: Callable[[str], None] = print,
+    max_workers: int = 2,
+) -> List[dict]:
+    """선별된 후보들의 상세 페이지(job.alio.go.kr)를 먼저 읽고, 장애인 제한경쟁 신호가 있는 공고만 첨부 공고문 다운로드."""
+    if not cands:
+        return []
+
+    tls = threading.local()
+    created_clients: List = []
+    clients_lock = threading.Lock()
+
+    def _get_client():
+        c = getattr(tls, "client", None)
+        if c is None:
+            c = make_http_client()
+            tls.client = c
+            with clients_lock:
+                created_clients.append(c)
+        return c
+
+    def _fetch_one(cand: dict) -> Optional[dict]:
+        detail_text = (
+            f"기관명: {cand['company']}\n제목: {cand['title']}\n"
+            f"근무지: {cand['location_raw']}\n고용형태: {cand['emp_raw']}\n"
+            f"등록일: {cand['posted_raw']}\n마감일: {cand['deadline_raw']}"
+        )
+        attachments: List[dict] = []
+        att_read = False
+        has_signal = False
+        try:
+            client = _get_client()
+            polite_sleep(0.18)
+            dr = client.get(cand["url"])
+            if dr.status_code == 200:
+                detail_text = extract_readable_text(dr.text, max_chars=5200)
+                attachments = extract_attachment_links(dr.text, cand["url"])
+                att_names = " ".join(a.get("name", "") for a in attachments)
+                has_signal = _has_restricted_signal(cand["title"], detail_text, att_names)
+
+                # 장애인 제한경쟁/별도전형 신호가 있는 후보에 대해서만 첨부 공고문 다운로드 (속도·서버부하 75% 절감)
+                if has_signal and attachments:
+                    polite_sleep(0.35)
+                    att_links, att_txt = collect_and_read_attachments(
+                        client, dr.text, cand["url"], max_read=2, max_total_chars=4200
+                    )
+                    if att_links:
+                        attachments = att_links
+                    if att_txt:
+                        detail_text = f"{detail_text[:3400]}\n\n{att_txt}"
+                        att_read = True
+        except Exception:
+            has_signal = _has_restricted_signal(cand["title"], detail_text)
+
+        # 전국 재택 검색으로 유입된 경우, 실제 재택/원격 또는 수도권 공고인지 확인
+        if not cand.get("from_metro_filter"):
+            if not is_in_target_area(cand["location_raw"], cand["title"], detail_text):
+                return None
+            if not any(k in f"{cand['title']} {detail_text}" for k in ("장애", "사회형평")):
+                return None
+
+        out = dict(cand)
+        out["raw_text"] = detail_text
+        out["attachments"] = attachments
+        out["attachment_read"] = att_read
+        out["has_restricted_signal"] = has_signal
+        return out
+
+    fetched: List[dict] = []
+    try:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futs = [pool.submit(_fetch_one, c) for c in cands]
+            for fut in as_completed(futs):
+                try:
+                    res = fut.result()
+                    if res is not None:
+                        fetched.append(res)
+                except Exception:
+                    pass
+    finally:
+        for c in created_clients:
+            try:
+                c.close()
+            except Exception:
+                pass
+    return fetched
+
+
+def collect_alio_intern_list(
+    years: int = 5,
+    max_pages_per_query: int = 25,
     log_fn: Callable[[str], None] = print,
 ) -> List[dict]:
-    """잡알리오에서 최근 N년치 수도권(고양·서울·경기·재택/전국) 청년체험형 인턴 후보 + 첨부 공고문 수집."""
-    windows = _build_half_year_windows(years=years)
-    candidates: List[dict] = []
+    """잡알리오 공식 필터(work_type=R1060, keyword, 서울·경기 + 전국 재택, pageSet=50)로 최근 N년치 1~12월 목록만 고속 스캔."""
+    windows = _build_year_windows(years=years)
+    today_year = date.today().year
+
+    # 연도별 4개 공식 쿼리 (중복 idx는 자동 통합)
+    query_specs = [
+        # (라벨, search_type, keyword, location 코드 목록, from_metro_filter)
+        ("서울·경기 제목[장애]", "title", "장애", ("R3010", "R3017"), True),
+        ("서울·경기 응시자격[장애]", "elig", "장애", ("R3010", "R3017"), True),
+        ("서울·경기 제목[사회형평]", "title", "사회형평", ("R3010", "R3017"), True),
+        ("전국 [재택]", "", "재택", (), False),
+    ]
+
+    listed_candidates: List[dict] = []
     seen_ids: set[str] = set()
 
-    log_fn(f"=== 잡알리오 최근 {years}년치 수도권 청년체험형 인턴 후보 스캔 시작 ({len(windows)}개 구간) ===")
+    log_fn(f"=== 잡알리오 최근 {years}년치(1~12월 전체) 수도권 청년체험형 인턴 후보 스캔 시작 ===")
 
     with make_http_client() as client:
-        for w_idx, (s_date, e_date) in enumerate(windows, 1):
-            # 최신 구간은 진행중(2)+마감(3) 모두, 과거 구간은 마감(3)만 스캔
-            ing_codes = ("2", "3") if w_idx <= 2 else ("3",)
-            w_found = 0
-            for ing_code in ing_codes:
-                prev_page_sig: Tuple[str, ...] = ()
-                for page in range(1, max_pages_per_window + 1):
-                    try:
-                        resp = client.get(
-                            LIST_URL,
-                            params={
-                                "s_type": "all",
-                                "search_word": "장애인",
-                                "s_date": s_date,
-                                "e_date": e_date,
-                                "ing": ing_code,
-                                "pageNo": str(page),
-                            },
-                        )
-                        if resp.status_code != 200:
-                            break
-                    except Exception as e:
-                        log_fn(f"  ⚠️ 목록 요청 실패 ({s_date}~{e_date} p.{page}): {e}")
-                        break
+        for w_idx, (yr, s_date, e_date) in enumerate(windows, 1):
+            # 올해는 진행중(2) 먼저 스캔 후 마감(3) 스캔, 과거 연도는 마감(3)만 스캔
+            ing_codes = ("2", "3") if yr == today_year else ("3",)
+            yr_found = 0
+            for q_label, stype, kw, loc_codes, is_metro_q in query_specs:
+                for ing_code in ing_codes:
+                    prev_page_sig: Tuple[str, ...] = ()
+                    for page in range(1, max_pages_per_query + 1):
+                        params: List[Tuple[str, str]] = [
+                            ("s_date", s_date),
+                            ("e_date", e_date),
+                            ("work_type", "R1060"),  # 청년인턴(체험형)
+                            ("search_type", stype),
+                            ("keyword", kw),
+                            ("ing", ing_code),
+                            ("pageSet", "50"),
+                            ("pageNo", str(page)),
+                        ]
+                        for lc in loc_codes:
+                            params.append(("location", lc))
 
-                    soup = BeautifulSoup(resp.text, "lxml")
-                    rows = soup.select("table tbody tr")
-                    page_ids: List[str] = []
-                    page_candidates: List[dict] = []
-
-                    for tr in rows:
-                        a = tr.find("a", href=re.compile(r"recruitview\.do"))
-                        if not a:
-                            continue
-                        href = a["href"]
-                        m = re.search(r"idx=(\d+)", href)
-                        idx = m.group(1) if m else href
-                        page_ids.append(idx)
-                        if idx in seen_ids:
-                            continue
-
-                        tds = [clean_text(td.get_text(" ", strip=True)) for td in tr.find_all("td")]
-                        # [chk, 번호, 제목, 기관명, 근무지, 고용형태, 등록일, 마감일]
-                        title = clean_text(a.get_text(" ", strip=True)) or (tds[2] if len(tds) > 2 else "")
-                        company = tds[3] if len(tds) > 3 else ""
-                        location_raw = tds[4] if len(tds) > 4 else ""
-                        emp_raw = tds[5] if len(tds) > 5 else ""
-                        posted_raw = tds[6] if len(tds) > 6 else ""
-                        deadline_raw = tds[7] if len(tds) > 7 else ""
-
-                        if not _is_list_intern_candidate(title, emp_raw):
-                            continue
-                        if not is_in_target_area(location_raw, title):
-                            continue
-
-                        seen_ids.add(idx)
-                        page_candidates.append(
-                            {
-                                "idx": idx,
-                                "title": title,
-                                "company": company,
-                                "location_raw": location_raw,
-                                "emp_raw": emp_raw,
-                                "posted_raw": posted_raw,
-                                "deadline_raw": deadline_raw,
-                                "ing_code": ing_code,
-                                "url": urljoin("https://job.alio.go.kr/", href),
-                            }
-                        )
-
-                    if not page_ids:
-                        break
-                    cur_sig = tuple(page_ids)
-                    if cur_sig == prev_page_sig:
-                        break
-                    prev_page_sig = cur_sig
-
-                    # 선별된 인턴 후보에 대해서만 상세 페이지 + 첨부 공고문(PDF/HWP/HWPX) 수집
-                    for cand in page_candidates:
-                        detail_text = (
-                            f"기관명: {cand['company']}\n제목: {cand['title']}\n"
-                            f"근무지: {cand['location_raw']}\n고용형태: {cand['emp_raw']}\n"
-                            f"등록일: {cand['posted_raw']}\n마감일: {cand['deadline_raw']}"
-                        )
-                        attachments: List[dict] = []
-                        att_read = False
                         try:
-                            polite_sleep(0.22)
-                            dr = client.get(cand["url"])
-                            if dr.status_code == 200:
-                                detail_text = extract_readable_text(dr.text, max_chars=3600)
-                                attachments, att_txt = collect_and_read_attachments(
-                                    client, dr.text, cand["url"], max_read=2, max_total_chars=4200
-                                )
-                                if att_txt:
-                                    detail_text = f"{detail_text}\n\n{att_txt}"
-                                    att_read = True
-                        except Exception:
-                            pass
+                            resp = client.get(LIST_URL, params=params)
+                            if resp.status_code != 200:
+                                break
+                        except Exception as e:
+                            log_fn(f"  ⚠️ 목록 요청 실패 ({yr} {q_label} p.{page}): {e}")
+                            break
 
-                        # 상세 본문 기준 수도권(고양·서울·경기·재택/전국) 재확인
-                        if not is_in_target_area(cand["location_raw"], cand["title"], detail_text):
-                            continue
+                        soup = BeautifulSoup(resp.text, "lxml")
+                        rows = soup.select("table tbody tr")
+                        page_ids: List[str] = []
 
-                        cand["raw_text"] = detail_text
-                        cand["attachments"] = attachments
-                        cand["attachment_read"] = att_read
-                        candidates.append(cand)
-                        w_found += 1
+                        for tr in rows:
+                            a = tr.find("a", href=re.compile(r"recruitview\.do"))
+                            if not a:
+                                continue
+                            href = a["href"]
+                            m = re.search(r"idx=(\d+)", href)
+                            idx = m.group(1) if m else href
+                            page_ids.append(idx)
+                            if idx in seen_ids:
+                                continue
 
-                    polite_sleep(0.15)
+                            tds = [clean_text(td.get_text(" ", strip=True)) for td in tr.find_all("td")]
+                            # [chk, 번호, 제목, 기관명, 근무지, 고용형태, 등록일, 마감일]
+                            title = clean_text(a.get_text(" ", strip=True)) or (tds[2] if len(tds) > 2 else "")
+                            company = tds[3] if len(tds) > 3 else ""
+                            location_raw = tds[4] if len(tds) > 4 else ""
+                            emp_raw = tds[5] if len(tds) > 5 else ""
+                            posted_raw = tds[6] if len(tds) > 6 else ""
+                            deadline_raw = tds[7] if len(tds) > 7 else ""
 
-            log_fn(f"  [{w_idx}/{len(windows)}] {s_date} ~ {e_date}: 수도권 인턴 후보 {w_found}건 확보 (누적 {len(candidates)}건)")
+                            if not _is_list_intern_candidate(title, emp_raw, from_work_type_filter=True):
+                                continue
 
-    return candidates
+                            seen_ids.add(idx)
+                            listed_candidates.append(
+                                {
+                                    "idx": idx,
+                                    "title": title,
+                                    "company": company,
+                                    "location_raw": location_raw,
+                                    "emp_raw": emp_raw,
+                                    "posted_raw": posted_raw,
+                                    "deadline_raw": deadline_raw,
+                                    "ing_code": ing_code,
+                                    "from_metro_filter": is_metro_q,
+                                    "url": urljoin("https://job.alio.go.kr/", href),
+                                }
+                            )
+                            yr_found += 1
+
+                        if not page_ids:
+                            break
+                        cur_sig = tuple(page_ids)
+                        if cur_sig == prev_page_sig:
+                            break
+                        prev_page_sig = cur_sig
+                        if len(page_ids) < 50:
+                            break
+                        polite_sleep(0.10)
+
+            log_fn(f"  [{w_idx}/{len(windows)}] {yr}년 ({s_date}~{e_date}): 후보 {yr_found}건 확보 (누적 {len(listed_candidates)}건)")
+
+    return listed_candidates
+
+
+def collect_alio_intern_candidates(
+    years: int = 5,
+    max_pages_per_query: int = 25,
+    log_fn: Callable[[str], None] = print,
+) -> List[dict]:
+    """목록 스캔 + 캐시 미적중 건 상세·첨부 일괄 수집 (호환용 래퍼)."""
+    listed = collect_alio_intern_list(years=years, max_pages_per_query=max_pages_per_query, log_fn=log_fn)
+    cache = _load_archive_cache()
+    cached_by_idx = _index_cache_by_idx(cache)
+    ready_from_cache: List[dict] = []
+    need_fetch: List[dict] = []
+    for cand in listed:
+        if cand.get("ing_code") == "3" and cand["idx"] in cached_by_idx:
+            c_copy = dict(cand)
+            c_copy["from_cache_item"] = cached_by_idx[cand["idx"]]
+            ready_from_cache.append(c_copy)
+        else:
+            need_fetch.append(cand)
+    fetched = _fetch_detail_batch(need_fetch, log_fn=log_fn, max_workers=4)
+    return ready_from_cache + fetched
 
 
 def _rule_based_intern_item(cand: dict) -> dict:
@@ -322,7 +438,7 @@ def _call_deepseek_intern_batch(batch: List[dict]) -> Optional[List[dict]]:
                 "emp_hint": c.get("emp_raw", ""),
                 "posted_hint": c.get("posted_raw", ""),
                 "deadline_hint": c.get("deadline_raw", ""),
-                "text": (c.get("raw_text") or "")[: (6200 if c.get("attachment_read") else 3400)],
+                "text": (c.get("raw_text") or "")[: (6200 if c.get("attachment_read") else 5200)],
             }
         )
 
@@ -400,19 +516,35 @@ def _call_deepseek_intern_batch(batch: List[dict]) -> Optional[List[dict]]:
 def analyze_intern_candidates_with_deepseek(
     candidates: List[dict],
     use_ai: bool = True,
-    batch_size: int = 4,
+    batch_size: int = 5,
     log_fn: Callable[[str], None] = print,
+    cache: Optional[Dict[str, dict]] = None,
+    quiet: bool = False,
 ) -> Tuple[List[dict], dict]:
     """후보 공고들을 DeepSeek 4.1로 심층 분석하고 캐시에 저장."""
-    cache = _load_archive_cache()
+    if cache is None:
+        cache = _load_archive_cache()
     results_map: Dict[str, dict] = {}
     to_process: List[Tuple[str, dict]] = []
     cached_hits = 0
+    fast_skipped = 0
 
     for cand in candidates:
+        cached_item = cand.get("from_cache_item")
         key = f"v1_{cand['idx']}_{stable_hash((cand.get('raw_text') or '')[:400])}"
-        if key in cache:
-            item = dict(cache[key])
+        if cached_item is None and key in cache:
+            cached_item = cache[key]
+
+        if isinstance(cached_item, dict):
+            item = dict(cached_item)
+            # 최신 지역 분류 규칙 재적용 (광주광역시 오탐 등 자동 보정)
+            zone, rank, is_rem = classify_distance_zone(
+                item.get("location", ""), f"{item.get('title', '')} {item.get('duties', '')}"
+            )
+            item["distance_zone"] = zone
+            item["distance_rank"] = rank
+            item["is_remote"] = bool(item.get("is_remote") or is_rem)
+
             # 상태(접수중/마감)만 최신 기준으로 갱신
             dl = item.get("deadline", "")
             if cand.get("ing_code") == "3":
@@ -425,10 +557,25 @@ def analyze_intern_candidates_with_deepseek(
                     pass
             results_map[cand["idx"]] = item
             cached_hits += 1
+        elif not cand.get("has_restricted_signal", _has_restricted_signal(cand.get("title", ""), cand.get("raw_text", ""))):
+            # 제한경쟁/별도전형 신호가 전혀 없는 일반 공고는 AI 호출 없이 빠르게 캐시 처리
+            base_item = _rule_based_intern_item(cand)
+            base_item["is_disabled_restricted"] = False
+            base_item["fast_filtered"] = True
+            results_map[cand["idx"]] = base_item
+            cache[key] = base_item
+            fast_skipped += 1
         else:
             to_process.append((key, cand))
 
-    log_fn(f"DeepSeek 4.1 심층 분석 대상: 신규 {len(to_process)}건 (캐시 재사용 {cached_hits}건)")
+    if fast_skipped:
+        _save_archive_cache(cache)
+
+    if not quiet:
+        log_fn(
+            f"DeepSeek 4.1 심층 분석 대상: 신규 {len(to_process)}건 "
+            f"(캐시 재사용 {cached_hits}건 / 일반공고 고속제외 {fast_skipped}건)"
+        )
 
     ai_ok = 0
     fallback_cnt = 0
@@ -441,7 +588,7 @@ def analyze_intern_candidates_with_deepseek(
             parsed = _call_deepseek_intern_batch(raw_list)
             return b_idx, chunk, parsed
 
-        with ThreadPoolExecutor(max_workers=3) as pool:
+        with ThreadPoolExecutor(max_workers=4) as pool:
             futs = [pool.submit(_run_batch, i + 1, b) for i, b in enumerate(batches)]
             done_batches = 0
             for fut in as_completed(futs):
@@ -518,7 +665,8 @@ def analyze_intern_candidates_with_deepseek(
                         fallback_cnt += 1
 
                 _save_archive_cache(cache)
-                log_fn(f"  🤖 DeepSeek 배치 {done_batches}/{len(batches)} 완료 (AI성공 {ai_ok} / 폴백 {fallback_cnt})")
+                if not quiet:
+                    log_fn(f"  🤖 DeepSeek 배치 {done_batches}/{len(batches)} 완료 (AI성공 {ai_ok} / 폴백 {fallback_cnt})")
     else:
         for ckey, cand in to_process:
             item = _rule_based_intern_item(cand)
@@ -549,6 +697,7 @@ def analyze_intern_candidates_with_deepseek(
     stats = {
         "total_candidates": len(candidates),
         "cached_hits": cached_hits,
+        "fast_skipped": fast_skipped,
         "ai_ok": ai_ok,
         "fallback": fallback_cnt,
         "matched_count": len(matched),
@@ -557,15 +706,81 @@ def analyze_intern_candidates_with_deepseek(
 
 
 def run_intern_archive_collection(
-    years: int = 3,
+    years: int = 5,
     use_ai: Optional[bool] = None,
     log_fn: Callable[[str], None] = print,
 ) -> dict:
     t0 = time.time()
     ai_enabled = config.ENABLE_AI if use_ai is None else use_ai
-    candidates = collect_alio_intern_candidates(years=years, log_fn=log_fn)
-    items, stats = analyze_intern_candidates_with_deepseek(
-        candidates, use_ai=ai_enabled, batch_size=4, log_fn=log_fn
+
+    listed = collect_alio_intern_list(years=years, log_fn=log_fn)
+    cache = _load_archive_cache()
+    cached_by_idx = _index_cache_by_idx(cache)
+
+    ready_from_cache: List[dict] = []
+    need_fetch: List[dict] = []
+    for cand in listed:
+        if cand.get("ing_code") == "3" and cand["idx"] in cached_by_idx:
+            c_copy = dict(cand)
+            c_copy["from_cache_item"] = cached_by_idx[cand["idx"]]
+            ready_from_cache.append(c_copy)
+        else:
+            need_fetch.append(cand)
+
+    log_fn(
+        f"상세·첨부 + DeepSeek 청크 처리 대상: {len(need_fetch)}건 "
+        f"(기존 마감 캐시 재사용 {len(ready_from_cache)}건 즉시 통과)"
+    )
+
+    all_matched_by_id: Dict[str, dict] = {}
+    total_ai_ok = 0
+    total_fallback = 0
+    total_fast_skipped = 0
+    total_cached = 0
+    total_valid_scanned = len(ready_from_cache)
+
+    # 1) 기존 캐시 항목 먼저 반영
+    if ready_from_cache:
+        m_cached, st_cached = analyze_intern_candidates_with_deepseek(
+            ready_from_cache, use_ai=ai_enabled, batch_size=5, log_fn=log_fn, cache=cache, quiet=True
+        )
+        total_cached += st_cached["cached_hits"]
+        for it in m_cached:
+            all_matched_by_id[it["id"]] = it
+
+    # 2) 미캐시 항목은 60건씩 청크 단위로 [상세·첨부 수집 → AI 분석 → 즉시 캐시 저장]
+    chunk_size = 60
+    total_chunks = (len(need_fetch) + chunk_size - 1) // chunk_size
+    for c_idx in range(total_chunks):
+        chunk = need_fetch[c_idx * chunk_size : (c_idx + 1) * chunk_size]
+        fetched_chunk = _fetch_detail_batch(chunk, log_fn=log_fn, max_workers=2)
+        total_valid_scanned += len(fetched_chunk)
+        m_chunk, st_chunk = analyze_intern_candidates_with_deepseek(
+            fetched_chunk, use_ai=ai_enabled, batch_size=5, log_fn=log_fn, cache=cache, quiet=True
+        )
+        total_ai_ok += st_chunk["ai_ok"]
+        total_fallback += st_chunk["fallback"]
+        total_fast_skipped += st_chunk["fast_skipped"]
+        total_cached += st_chunk["cached_hits"]
+        for it in m_chunk:
+            all_matched_by_id[it["id"]] = it
+
+        done_cnt = min((c_idx + 1) * chunk_size, len(need_fetch))
+        log_fn(
+            f"  ✅ 청크 {c_idx + 1}/{total_chunks} 완료 ({done_cnt}/{len(need_fetch)}건 처리 | "
+            f"AI분석 {total_ai_ok} · 고속제외 {total_fast_skipped} · 폴백 {total_fallback} | "
+            f"누적 엄선 {len(all_matched_by_id)}건)"
+        )
+
+    items = list(all_matched_by_id.values())
+    items.sort(
+        key=lambda x: (
+            0 if x.get("status") == "접수중" else 1,
+            -(x.get("year") or 0),
+            -(x.get("month") or 0),
+            -(1 if x.get("posted_date") else 0),
+            x.get("distance_rank", 9),
+        )
     )
 
     payload = {
@@ -573,7 +788,7 @@ def run_intern_archive_collection(
         "model": config.OPENCODE_MODEL if ai_enabled else "rule-based",
         "years": years,
         "area_scope": "수도권(고양·서울·경기·재택)",
-        "total_scanned": stats["total_candidates"],
+        "total_scanned": total_valid_scanned,
         "total_matched": len(items),
         "elapsed_sec": round(time.time() - t0, 1),
         "items": items,
@@ -589,7 +804,7 @@ def run_intern_archive_collection(
     config.INTERN_ARCHIVE_BUNDLE_PATH.write_text(bundle_js, encoding="utf-8")
 
     log_fn(
-        f"✅ 3년치 장애인제한경쟁 청년체험형 인턴 아카이브 저장 완료: "
-        f"{len(items)}건 (전체 후보 {stats['total_candidates']}건 중 엄선, {payload['elapsed_sec']}초)"
+        f"✅ {years}년치 장애인제한경쟁 청년체험형 인턴 아카이브 저장 완료: "
+        f"{len(items)}건 (전체 후보 {total_valid_scanned}건 중 엄선, AI {total_ai_ok}건 / 고속제외 {total_fast_skipped}건 / 캐시 {total_cached}건, {payload['elapsed_sec']}초)"
     )
     return payload

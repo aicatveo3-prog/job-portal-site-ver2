@@ -511,7 +511,7 @@
       if (filterBox) filterBox.hidden = true;
       if (sortWrap) sortWrap.hidden = true;
       if (archiveSection) archiveSection.hidden = false;
-      summaryEl.textContent = "🎓 장애인제한경쟁 청년체험형 인턴 · 수도권 최근 3년 아카이브";
+      summaryEl.textContent = "🎓 장애인제한경쟁 청년체험형 인턴 · 수도권 최근 5년 아카이브";
       if (window.InternArchiveView) {
         window.InternArchiveView.show();
       }

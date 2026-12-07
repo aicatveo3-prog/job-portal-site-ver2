@@ -53,7 +53,7 @@
       archiveData = window.__INTERN_ARCHIVE__;
       archiveItems = archiveData.items;
     } else {
-      archiveData = { updated_at: "", model: "", years: 3, area_scope: "수도권(고양·서울·경기·재택)", items: [] };
+      archiveData = { updated_at: "", model: "", years: 5, area_scope: "수도권(고양·서울·경기·재택)", items: [] };
       archiveItems = [];
     }
     updateTabBadge();
@@ -141,7 +141,8 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `장애인제한경쟁_청년체험형인턴_3년아카이브.csv`;
+    const yearsLabel = Number(archiveData?.years) || 5;
+    a.download = `장애인제한경쟁_청년체험형인턴_${yearsLabel}년아카이브.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -152,14 +153,15 @@
     const root = document.getElementById("archive-view-section");
     if (!root) return;
 
+    const archiveYears = Number(archiveData?.years) || 5;
     if (!archiveItems.length) {
       root.innerHTML = `
         <div class="archive-empty">
           <div class="archive-empty-icon">🎓</div>
-          <h2>아직 3년치 청년체험형 인턴 아카이브가 수집되지 않았습니다</h2>
+          <h2>아직 ${archiveYears}년치 청년체험형 인턴 아카이브가 수집되지 않았습니다</h2>
           <p>
-            프로젝트 폴더 안의 <strong><code>관리도구 &gt; 청년인턴_3년수집.bat</code></strong>을 한 번 더블클릭하시면<br />
-            잡알리오 2024~2026년 수도권(고양·서울·경기·재택) 장애인 제한경쟁 청년체험형 인턴 공고와 첨부 공고문을<br />
+            프로젝트 폴더 안의 <strong><code>관리도구 &gt; 청년인턴_5년수집.bat</code></strong>을 한 번 더블클릭하시면<br />
+            잡알리오 최근 ${archiveYears}년 수도권(고양·서울·경기·재택) 장애인 제한경쟁 청년체험형 인턴 공고와 첨부 공고문을<br />
             <strong>OpenCode DeepSeek 4.1</strong>이 정밀 분석해 이곳에 자동으로 채워줍니다.
           </p>
           <ul class="archive-empty-features">
@@ -189,7 +191,7 @@
     root.innerHTML = `
       <div class="archive-header">
         <div>
-          <h2 class="archive-title">🎓 장애인제한경쟁 청년체험형 인턴 · 3년 심층 아카이브</h2>
+          <h2 class="archive-title">🎓 장애인제한경쟁 청년체험형 인턴 · ${archiveYears}년 심층 아카이브</h2>
           <p class="archive-sub">
             범위: ${esc(archiveData?.area_scope || "수도권(고양·서울·경기·재택)")} ·
             최근 수집: ${esc(archiveData?.updated_at || "-")} ·
@@ -201,7 +203,7 @@
 
       <div class="archive-kpi-grid">
         <div class="archive-kpi">
-          <span class="archive-kpi-label">총 3년치 엄선 공고</span>
+          <span class="archive-kpi-label">총 ${archiveYears}년치 엄선 공고</span>
           <strong class="archive-kpi-val">${archiveItems.length}건</strong>
         </div>
         <div class="archive-kpi">
@@ -253,7 +255,7 @@
         <div class="filter-row">
           <span class="filter-label">모집 연도</span>
           <div class="chip-group" id="archive-year-chips">
-            <button type="button" class="chip ${aState.year === "all" ? "active" : ""}" data-ayear="all">전체 (3년)</button>
+            <button type="button" class="chip ${aState.year === "all" ? "active" : ""}" data-ayear="all">전체 (${archiveYears}년)</button>
             ${years.map((y) => `<button type="button" class="chip ${aState.year === y ? "active" : ""}" data-ayear="${esc(y)}">${esc(y)}년</button>`).join("")}
           </div>
         </div>
