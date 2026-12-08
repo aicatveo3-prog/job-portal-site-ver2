@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-08 10:27",
+  "updated_at": "2026-12-08 10:30",
   "updated_date": "2026-12-08",
-  "duration_sec": 270.7,
+  "duration_sec": 129.8,
   "model": "opencode-go/deepseek-v4.1-flash",
-  "total_jobs": 786,
-  "new_jobs": 17,
-  "goyang_count": 64,
-  "nearby_count": 125,
+  "total_jobs": 792,
+  "new_jobs": 4,
+  "goyang_count": 65,
+  "nearby_count": 127,
   "remote_count": 231,
-  "attachments_read_count": 220,
+  "attachments_read_count": 225,
   "zone_counts": {
-    "고양시 관내": 64,
-    "인접 출퇴근": 125,
+    "고양시 관내": 65,
+    "인접 출퇴근": 127,
     "재택근무": 95,
-    "서울 기타": 253,
-    "경기 기타": 242,
-    "전국/기타": 7
+    "서울 기타": 252,
+    "경기 기타": 245,
+    "전국/기타": 8
   },
   "org_counts": {
-    "공공기관": 256,
+    "공공기관": 262,
     "대기업": 82,
     "민간기업": 253,
     "복지·비영리": 112,
@@ -28,7 +28,7 @@
   },
   "ai_stats": {
     "cached": 0,
-    "ai_success": 23,
+    "ai_success": 20,
     "ai_filtered_out": 0,
     "fallback": 0
   },
@@ -85,8 +85,8 @@
       "id": "gojobs",
       "name": "나라일터",
       "status": "ok",
-      "count": 17,
-      "elapsed_sec": 103.0,
+      "count": 23,
+      "elapsed_sec": 45.0,
       "error": ""
     },
     {
