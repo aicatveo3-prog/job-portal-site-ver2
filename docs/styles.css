@@ -1771,6 +1771,17 @@ html[data-contrast="high"] .archive-tips {
 .archive-more-all-btn:hover { border-color: var(--primary); color: var(--primary); }
 html[data-contrast="high"] .archive-more-btn { background: #ffea00; color: #000000; border-color: #ffea00; }
 
+.badge-src-central {
+  background: #e0f2fe;
+  color: #075985;
+}
+.badge-src-local {
+  background: #fef3c7;
+  color: #92400e;
+}
+html[data-contrast="high"] .badge-src-central { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; }
+html[data-contrast="high"] .badge-src-local { background: #451a03; color: #ffea00; border: 1px solid #ffea00; }
+
 .archive-empty,
 .archive-no-match {
   background: var(--surface);

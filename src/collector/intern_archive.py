@@ -15,7 +15,13 @@ from bs4 import BeautifulSoup
 
 import config
 from collector.ai_enricher import _extract_json_array, _find_opencode_bin
-from collector.attachments import collect_and_read_attachments, extract_attachment_links
+from collector.attachments import (
+    MAX_FILE_BYTES,
+    _score_attachment_for_reading,
+    collect_and_read_attachments,
+    extract_attachment_links,
+    extract_text_from_bytes,
+)
 from collector.base import (
     classify_distance_zone,
     clean_text,
@@ -29,6 +35,10 @@ from collector.base import (
 )
 
 LIST_URL = "https://job.alio.go.kr/recruit.do"
+CLEANEYE_LIST_URL = "https://job.cleaneye.go.kr/user/selectYpRecruitment.do"
+CLEANEYE_DETAIL_URL = "https://job.cleaneye.go.kr/user/ypCareersData.do"
+CLEANEYE_CODE_URL = "https://job.cleaneye.go.kr/common/selectAdminCode.do"
+CLEANEYE_DOWNLOAD_URL = "https://job.cleaneye.go.kr/file/FileDownload.do"
 
 
 def _build_year_windows(years: int = 5) -> List[Tuple[int, str, str]]:
@@ -315,6 +325,309 @@ def collect_alio_intern_list(
     return listed_candidates
 
 
+def _load_cleaneye_code_maps(client) -> Dict[str, Dict[str, str]]:
+    """클린아이 잡플러스 공통코드 매핑 조회."""
+    maps: Dict[str, Dict[str, str]] = {}
+    for key, dtl in (
+        ("entRecruit", "P000001"),
+        ("specialItem", "P000002"),
+        ("jobType", "P000003"),
+        ("employGb", "P000004"),
+        ("workPlace", "P000005"),
+        ("officeHours", "P000006"),
+        ("yearincome", "P000007"),
+        ("sido", "T000008"),
+    ):
+        try:
+            r = client.post(CLEANEYE_CODE_URL, data={"gubun": "2", "dtlCd": dtl}, timeout=10.0)
+            if r.status_code == 200:
+                rows = r.json().get("data", []) or []
+                maps[key] = {str(x.get("code", "")): str(x.get("codenm", "")) for x in rows}
+            else:
+                maps[key] = {}
+        except Exception:
+            maps[key] = {}
+    return maps
+
+
+def collect_cleaneye_intern_list(
+    years: int = 5,
+    log_fn: Callable[[str], None] = print,
+) -> List[dict]:
+    """행정안전부 클린아이 잡플러스(지방공기업)에서 최근 N년치 서울·경기 인턴 공고 목록 수집."""
+    windows = _build_year_windows(years=years)
+    listed: List[dict] = []
+    seen_ids: set[str] = set()
+    today = date.today()
+
+    log_fn(f"=== 클린아이 잡플러스(지방공기업) 최근 {years}년치 서울·경기 인턴 목록 스캔 시작 ===")
+
+    with make_http_client() as client:
+        code_maps = _load_cleaneye_code_maps(client)
+        sido_map = code_maps.get("sido", {})
+
+        for w_idx, (yr, s_date, e_date) in enumerate(windows, 1):
+            pub_s = s_date.replace(".", "-")
+            pub_e = e_date.replace(".", "-")
+            yr_found = 0
+            page = 1
+            while page <= 50:
+                try:
+                    resp = client.post(
+                        CLEANEYE_LIST_URL,
+                        data={
+                            "pubDate": pub_s,
+                            "pubEndDate": pub_e,
+                            "jobTypeList[]": ["702005"],  # 인턴
+                            "workPlaceList[]": ["704001", "704009"],  # 서울특별시, 경기도
+                            "pageIndex": str(page),
+                        },
+                        timeout=15.0,
+                    )
+                    if resp.status_code != 200:
+                        break
+                    payload = resp.json()
+                except Exception as e:
+                    log_fn(f"  ⚠️ 클린아이 목록 요청 실패 ({yr} p.{page}): {e}")
+                    break
+
+                rows = payload.get("list") or []
+                if not rows:
+                    break
+
+                for row in rows:
+                    empyear = str(row.get("empyear") or yr).strip()
+                    yp_ent_id = str(row.get("ypEntId") or "").strip()
+                    ent_seq = str(row.get("entSeq") or "").strip()
+                    if not yp_ent_id or not ent_seq:
+                        continue
+                    idx = f"ce-{empyear}-{yp_ent_id}-{ent_seq}"
+                    if idx in seen_ids:
+                        continue
+
+                    title = clean_text(str(row.get("entTitle") or ""))
+                    company = clean_text(str(row.get("entName") or ""))
+                    if not title:
+                        continue
+
+                    # 합격자 발표·면접 안내 등 단순 결과 공지 제외
+                    if re.search(r"합격자\s*(?:발표|공고|안내)|면접\s*(?:전형|대상자)\s*안내|서류\s*전형\s*합격", title):
+                        continue
+                    # 순수 채용형 인턴 제외 (체험형 병기 시 통과)
+                    if ("채용형" in title or "채용연계" in title) and "체험형" not in title:
+                        continue
+
+                    seen_ids.add(idx)
+                    pub_date = str(row.get("pubDate") or "").strip()
+                    pub_end = str(row.get("pubEndDate") or "").strip()
+                    status_cd = str(row.get("status") or "").strip()
+                    ing_code = "2" if status_cd in ("709001", "709002") else "3"
+                    if re.match(r"^20\d{2}-\d{2}-\d{2}$", pub_end):
+                        try:
+                            y2, m2, d2 = map(int, pub_end.split("-"))
+                            if date(y2, m2, d2) < today:
+                                ing_code = "3"
+                        except ValueError:
+                            pass
+
+                    sido_name = sido_map.get(str(row.get("sidoCd") or ""), "")
+                    detail_url = (
+                        f"{CLEANEYE_DETAIL_URL}?empyear={empyear}&ypEntId={yp_ent_id}&entSeq={ent_seq}"
+                    )
+                    listed.append(
+                        {
+                            "idx": idx,
+                            "source_id": "cleaneye",
+                            "source": "클린아이(지방공기업)",
+                            "title": title,
+                            "company": company,
+                            "location_raw": sido_name or "수도권",
+                            "emp_raw": "인턴",
+                            "posted_raw": pub_date,
+                            "deadline_raw": pub_end,
+                            "ing_code": ing_code,
+                            "from_metro_filter": True,
+                            "url": detail_url,
+                        }
+                    )
+                    yr_found += 1
+
+                total_cnt = int(payload.get("cnt") or 0)
+                if page * 10 >= total_cnt or len(rows) < 10:
+                    break
+                page += 1
+                polite_sleep(0.08)
+
+            log_fn(f"  [클린아이 {w_idx}/{len(windows)}] {yr}년: 후보 {yr_found}건 확보 (누적 {len(listed)}건)")
+
+    return listed
+
+
+def _fetch_cleaneye_detail_batch(
+    cands: List[dict],
+    log_fn: Callable[[str], None] = print,
+    max_workers: int = 2,
+) -> List[dict]:
+    """클린아이 잡플러스 상세 페이지 + 첨부 공고문(PDF/HWP/HWPX) 수집."""
+    if not cands:
+        return []
+
+    with make_http_client() as init_client:
+        code_maps = _load_cleaneye_code_maps(init_client)
+
+    tls = threading.local()
+    created_clients: List = []
+    clients_lock = threading.Lock()
+
+    def _get_client():
+        c = getattr(tls, "client", None)
+        if c is None:
+            c = make_http_client()
+            tls.client = c
+            with clients_lock:
+                created_clients.append(c)
+        return c
+
+    def _decode_js_var(html: str, var_name: str, cmap: Dict[str, str]) -> str:
+        m = re.search(rf"var\s+{re.escape(var_name)}\s*=\s*'([^']*)'", html)
+        if not m:
+            return ""
+        raw_val = m.group(1).strip()
+        if not raw_val:
+            return ""
+        parts = [cmap.get(code.strip(), code.strip()) for code in raw_val.split("|") if code.strip()]
+        return ", ".join(p for p in parts if p)
+
+    def _fetch_one(cand: dict) -> Optional[dict]:
+        title = cand["title"]
+        # 제목에 '일반전형'이 명시되어 있고 '장애'·'사회형평' 언급이 없으면 일반 전형으로 고속 제외
+        if "일반전형" in title and not any(k in title for k in ("장애", "사회형평")):
+            out = dict(cand)
+            out["raw_text"] = f"[클린아이 지방공기업]\n기관명: {cand['company']}\n제목: {title}\n일반전형"
+            out["attachments"] = []
+            out["attachment_read"] = False
+            out["has_restricted_signal"] = False
+            return out
+
+        detail_text = (
+            f"[클린아이 잡플러스 지방공기업 공고]\n기관명: {cand['company']}\n제목: {title}\n"
+            f"근무지: {cand['location_raw']}\n고용형태: 인턴\n"
+            f"등록일: {cand['posted_raw']}\n마감일: {cand['deadline_raw']}"
+        )
+        attachments: List[dict] = []
+        att_read = False
+
+        try:
+            client = _get_client()
+            polite_sleep(0.15)
+            dr = client.get(cand["url"], timeout=15.0)
+            if dr.status_code == 200:
+                html = dr.text
+                ent_recruit = _decode_js_var(html, "entRecruit", code_maps.get("entRecruit", {}))
+                employ_gb = _decode_js_var(html, "employGb", code_maps.get("employGb", {}))
+                job_type = _decode_js_var(html, "jobType", code_maps.get("jobType", {}))
+                yearincome = _decode_js_var(html, "yearincome", code_maps.get("yearincome", {}))
+                office_hours = _decode_js_var(html, "officeHours", code_maps.get("officeHours", {}))
+                work_place = _decode_js_var(html, "workPlace", code_maps.get("workPlace", {}))
+                special_item = _decode_js_var(html, "specialItem", code_maps.get("specialItem", {}))
+
+                meta_header = (
+                    f"[클린아이 잡플러스 지방공기업 공고]\n"
+                    f"기관명: {cand['company']}\n제목: {title}\n"
+                    f"모집분야: {ent_recruit or '-'} / 채용구분: {employ_gb or '-'} / 고용형태: {job_type or '인턴'}\n"
+                    f"근무지: {work_place or cand['location_raw']} / 근무시간: {office_hours or '-'} / 보수: {yearincome or '-'}\n"
+                    f"우대사항: {special_item or '-'} / 접수기간: {cand['posted_raw']} ~ {cand['deadline_raw']}\n"
+                )
+                page_txt = extract_readable_text(html, max_chars=3600)
+                detail_text = f"{meta_header}\n{page_txt}"
+
+                # fn_FileDown('uploadFilename','originalFilename','filePath','pageName') 추출
+                file_calls = re.findall(
+                    r"fn_FileDown\(\s*'([^']+)'\s*,\s*'([^']+)'\s*,\s*'([^']+)'",
+                    html,
+                )
+                scored_files = []
+                for up_fn, orig_fn, fpath in file_calls:
+                    clean_fn = clean_text(orig_fn)
+                    attachments.append({"name": clean_fn[:120], "url": cand["url"]})
+                    scored_files.append((_score_attachment_for_reading(clean_fn), up_fn, clean_fn, fpath))
+
+                # 공고문 우선순위 정렬 후 최대 1건 본문 텍스트 추출 (양식/서식 파일 제외)
+                scored_files.sort(key=lambda x: x[0], reverse=True)
+                for score, up_fn, orig_fn, fpath in scored_files[:2]:
+                    if score <= -8 and "공고" not in orig_fn:
+                        continue
+                    try:
+                        polite_sleep(0.20)
+                        with client.stream(
+                            "POST",
+                            CLEANEYE_DOWNLOAD_URL,
+                            data={
+                                "UPLOAD_FILENAME": up_fn,
+                                "ORIGINAL_FILENAME": orig_fn,
+                                "FILE_PATH": fpath,
+                            },
+                            headers={"Referer": cand["url"]},
+                            timeout=12.0,
+                        ) as fresp:
+                            if fresp.status_code != 200:
+                                continue
+                            ct = (fresp.headers.get("content-type") or "").lower()
+                            if "text/html" in ct:
+                                continue
+                            buf = bytearray()
+                            too_big = False
+                            for ch in fresp.iter_bytes(65536):
+                                buf.extend(ch)
+                                if len(buf) > MAX_FILE_BYTES:
+                                    too_big = True
+                                    break
+                            if too_big or not buf:
+                                continue
+                            att_txt = extract_text_from_bytes(
+                                bytes(buf), filename=orig_fn, content_type=ct, max_chars=4200
+                            )
+                            if len(att_txt) >= 60:
+                                detail_text = f"{detail_text[:3000]}\n\n[첨부 공고문: {orig_fn}]\n{att_txt}"
+                                att_read = True
+                                break
+                    except Exception:
+                        continue
+        except Exception:
+            pass
+
+        att_names = " ".join(a.get("name", "") for a in attachments)
+        # 클린아이의 '우대사항: 장애인' 라인은 일반 가점일 수 있으므로 제거 후 제한경쟁/장애 신호 확인
+        check_body = re.sub(r"우대사항:[^\n]*", " ", detail_text)
+        has_signal = _has_restricted_signal(title, check_body, att_names)
+
+        out = dict(cand)
+        out["raw_text"] = detail_text
+        out["attachments"] = attachments[:4]
+        out["attachment_read"] = att_read
+        out["has_restricted_signal"] = has_signal
+        return out
+
+    fetched: List[dict] = []
+    try:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            futs = [pool.submit(_fetch_one, c) for c in cands]
+            for fut in as_completed(futs):
+                try:
+                    res = fut.result()
+                    if res is not None:
+                        fetched.append(res)
+                except Exception:
+                    pass
+    finally:
+        for c in created_clients:
+            try:
+                c.close()
+            except Exception:
+                pass
+    return fetched
+
+
 def collect_alio_intern_candidates(
     years: int = 5,
     max_pages_per_query: int = 25,
@@ -380,8 +693,11 @@ def _rule_based_intern_item(cand: dict) -> dict:
         except ValueError:
             pass
 
+    src_id = cand.get("source_id", "alio")
+    item_id = f"cleaneye_intern_{cand['idx']}" if src_id == "cleaneye" else f"alio_intern_{cand['idx']}"
     return {
-        "id": f"alio_intern_{cand['idx']}",
+        "id": item_id,
+        "source": cand.get("source", "잡알리오"),
         "year": yr,
         "month": mo,
         "company": company,
@@ -443,8 +759,8 @@ def _call_deepseek_intern_batch(batch: List[dict]) -> Optional[List[dict]]:
         )
 
     instructions = (
-        "너는 한국 공공기관 장애인 채용 및 청년체험형 인턴 전문 분석가다. "
-        "아래 잡알리오 공고 원문(첨부 공고문 포함)을 정밀하게 읽고, 각 항목을 아래 스키마의 순수 JSON 배열(Array)로만 출력하라. "
+        "너는 한국 공공기관(중앙 공공기관 및 지방공기업) 장애인 채용 및 청년체험형 인턴 전문 분석가다. "
+        "아래 잡알리오/클린아이 공고 원문(첨부 공고문 포함)을 정밀하게 읽고, 각 항목을 아래 스키마의 순수 JSON 배열(Array)로만 출력하라. "
         "설명 문장이나 마크다운 코드블록 없이 JSON 배열만 출력할 것.\n\n"
         "핵심 판정 기준:\n"
         "1) is_disabled_restricted (boolean): 공고에 '장애인 제한경쟁', '장애인 별도전형/구분모집/특별채용', '장애인 부문(분야) 별도 선발', '장애인 전용'이 명시된 경우에만 true. "
@@ -537,6 +853,7 @@ def analyze_intern_candidates_with_deepseek(
 
         if isinstance(cached_item, dict):
             item = dict(cached_item)
+            item.setdefault("source", cand.get("source", "잡알리오"))
             # 최신 지역 분류 규칙 재적용 (광주광역시 오탐 등 자동 보정)
             zone, rank, is_rem = classify_distance_zone(
                 item.get("location", ""), f"{item.get('title', '')} {item.get('duties', '')}"
@@ -713,22 +1030,27 @@ def run_intern_archive_collection(
     t0 = time.time()
     ai_enabled = config.ENABLE_AI if use_ai is None else use_ai
 
-    listed = collect_alio_intern_list(years=years, log_fn=log_fn)
+    listed_alio = collect_alio_intern_list(years=years, log_fn=log_fn)
+    listed_cleaneye = collect_cleaneye_intern_list(years=years, log_fn=log_fn)
+    listed = listed_alio + listed_cleaneye
     cache = _load_archive_cache()
     cached_by_idx = _index_cache_by_idx(cache)
 
     ready_from_cache: List[dict] = []
-    need_fetch: List[dict] = []
+    need_fetch_alio: List[dict] = []
+    need_fetch_cleaneye: List[dict] = []
     for cand in listed:
         if cand.get("ing_code") == "3" and cand["idx"] in cached_by_idx:
             c_copy = dict(cand)
             c_copy["from_cache_item"] = cached_by_idx[cand["idx"]]
             ready_from_cache.append(c_copy)
+        elif cand.get("source_id") == "cleaneye":
+            need_fetch_cleaneye.append(cand)
         else:
-            need_fetch.append(cand)
+            need_fetch_alio.append(cand)
 
     log_fn(
-        f"상세·첨부 + DeepSeek 청크 처리 대상: {len(need_fetch)}건 "
+        f"상세·첨부 + DeepSeek 청크 처리 대상: 잡알리오 {len(need_fetch_alio)}건 + 클린아이 {len(need_fetch_cleaneye)}건 "
         f"(기존 마감 캐시 재사용 {len(ready_from_cache)}건 즉시 통과)"
     )
 
@@ -748,29 +1070,33 @@ def run_intern_archive_collection(
         for it in m_cached:
             all_matched_by_id[it["id"]] = it
 
-    # 2) 미캐시 항목은 60건씩 청크 단위로 [상세·첨부 수집 → AI 분석 → 즉시 캐시 저장]
+    # 2) 미캐시 항목을 출처별 60건 청크 단위로 [상세·첨부 수집 → AI 분석 → 즉시 캐시 저장]
     chunk_size = 60
-    total_chunks = (len(need_fetch) + chunk_size - 1) // chunk_size
-    for c_idx in range(total_chunks):
-        chunk = need_fetch[c_idx * chunk_size : (c_idx + 1) * chunk_size]
-        fetched_chunk = _fetch_detail_batch(chunk, log_fn=log_fn, max_workers=2)
-        total_valid_scanned += len(fetched_chunk)
-        m_chunk, st_chunk = analyze_intern_candidates_with_deepseek(
-            fetched_chunk, use_ai=ai_enabled, batch_size=5, log_fn=log_fn, cache=cache, quiet=True
-        )
-        total_ai_ok += st_chunk["ai_ok"]
-        total_fallback += st_chunk["fallback"]
-        total_fast_skipped += st_chunk["fast_skipped"]
-        total_cached += st_chunk["cached_hits"]
-        for it in m_chunk:
-            all_matched_by_id[it["id"]] = it
+    for src_label, src_list, fetch_fn in (
+        ("잡알리오", need_fetch_alio, _fetch_detail_batch),
+        ("클린아이", need_fetch_cleaneye, _fetch_cleaneye_detail_batch),
+    ):
+        total_chunks = (len(src_list) + chunk_size - 1) // chunk_size
+        for c_idx in range(total_chunks):
+            chunk = src_list[c_idx * chunk_size : (c_idx + 1) * chunk_size]
+            fetched_chunk = fetch_fn(chunk, log_fn=log_fn, max_workers=2)
+            total_valid_scanned += len(fetched_chunk)
+            m_chunk, st_chunk = analyze_intern_candidates_with_deepseek(
+                fetched_chunk, use_ai=ai_enabled, batch_size=5, log_fn=log_fn, cache=cache, quiet=True
+            )
+            total_ai_ok += st_chunk["ai_ok"]
+            total_fallback += st_chunk["fallback"]
+            total_fast_skipped += st_chunk["fast_skipped"]
+            total_cached += st_chunk["cached_hits"]
+            for it in m_chunk:
+                all_matched_by_id[it["id"]] = it
 
-        done_cnt = min((c_idx + 1) * chunk_size, len(need_fetch))
-        log_fn(
-            f"  ✅ 청크 {c_idx + 1}/{total_chunks} 완료 ({done_cnt}/{len(need_fetch)}건 처리 | "
-            f"AI분석 {total_ai_ok} · 고속제외 {total_fast_skipped} · 폴백 {total_fallback} | "
-            f"누적 엄선 {len(all_matched_by_id)}건)"
-        )
+            done_cnt = min((c_idx + 1) * chunk_size, len(src_list))
+            log_fn(
+                f"  ✅ [{src_label}] 청크 {c_idx + 1}/{total_chunks} 완료 ({done_cnt}/{len(src_list)}건 처리 | "
+                f"AI분석 {total_ai_ok} · 고속제외 {total_fast_skipped} · 폴백 {total_fallback} | "
+                f"누적 엄선 {len(all_matched_by_id)}건)"
+            )
 
     items = list(all_matched_by_id.values())
     items.sort(
@@ -783,11 +1109,15 @@ def run_intern_archive_collection(
         )
     )
 
+    alio_matched = sum(1 for x in items if (x.get("source") or "잡알리오") == "잡알리오")
+    cleaneye_matched = len(items) - alio_matched
+
     payload = {
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "model": config.OPENCODE_MODEL if ai_enabled else "rule-based",
         "years": years,
-        "area_scope": "수도권(고양·서울·경기·재택)",
+        "area_scope": "수도권(고양·서울·경기·재택) · 잡알리오+클린아이(지방공기업)",
+        "sources": {"잡알리오": alio_matched, "클린아이(지방공기업)": cleaneye_matched},
         "total_scanned": total_valid_scanned,
         "total_matched": len(items),
         "elapsed_sec": round(time.time() - t0, 1),
@@ -805,6 +1135,7 @@ def run_intern_archive_collection(
 
     log_fn(
         f"✅ {years}년치 장애인제한경쟁 청년체험형 인턴 아카이브 저장 완료: "
-        f"{len(items)}건 (전체 후보 {total_valid_scanned}건 중 엄선, AI {total_ai_ok}건 / 고속제외 {total_fast_skipped}건 / 캐시 {total_cached}건, {payload['elapsed_sec']}초)"
+        f"{len(items)}건 (잡알리오 {alio_matched}건 + 클린아이 지방공기업 {cleaneye_matched}건 | "
+        f"AI {total_ai_ok}건 / 고속제외 {total_fast_skipped}건 / 캐시 {total_cached}건, {payload['elapsed_sec']}초)"
     )
     return payload

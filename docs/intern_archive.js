@@ -9,6 +9,7 @@
     year: "all",       // all | "2026" | "2025" | ...
     month: "all",      // all | 1..12
     zone: "all",       // all | goyang_nearby | seoul | gyeonggi | remote
+    source: "all",     // all | alio | cleaneye
     noWritten: false,
     hasBonus: false,
     onlyOpen: false,
@@ -108,7 +109,14 @@
     return true;
   }
 
+  function getItemSourceKey(item) {
+    const src = item.source || "";
+    if (src.includes("클린아이") || String(item.id || "").startsWith("cleaneye_")) return "cleaneye";
+    return "alio";
+  }
+
   function matchesCommonFilters(item) {
+    if (aState.source !== "all" && getItemSourceKey(item) !== aState.source) return false;
     if (!matchesZone(item, aState.zone)) return false;
     if (aState.noWritten && item.has_written_test) return false;
     if (aState.hasBonus && !item.has_regular_bonus) return false;
@@ -161,7 +169,7 @@
 
   function exportCsv(list) {
     const headers = [
-      "연도", "월", "상태", "기관명", "공고명", "근무지", "생활권",
+      "연도", "월", "기관구분", "상태", "기관명", "공고명", "근무지", "생활권",
       "모집인원", "응시·경쟁률", "근무기간", "월 보수", "근무시간",
       "전형절차", "필기시험", "정규직 가점", "장애조건", "연령제한",
       "우대자격증", "담당직무", "마감일", "원문URL"
@@ -169,9 +177,10 @@
     const escapeCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const rows = [headers.map(escapeCsv).join(",")];
     list.forEach((it) => {
+      const srcLabel = getItemSourceKey(it) === "cleaneye" ? "지방공기업(클린아이)" : "중앙공공기관(잡알리오)";
       rows.push(
         [
-          it.year, it.month, it.status, it.company, it.title, it.location, it.distance_zone,
+          it.year, it.month, srcLabel, it.status, it.company, it.title, it.location, it.distance_zone,
           it.recruit_count, it.competition_info, it.work_period, it.salary_text, it.work_hours,
           it.selection_process, it.has_written_test ? "있음" : "없음", it.regular_bonus,
           it.disability_condition, it.age_limit, it.preferred_certs, it.duties,
@@ -568,8 +577,13 @@
     const peakMonth = [...monthTotalsForPeak].sort((a, b) => b.cnt - a.cnt)[0];
     const avgPerYear = yearsDesc.length ? (baseForStats.length / yearsDesc.length).toFixed(1) : "0";
 
+    const alioTotal = archiveItems.filter((i) => getItemSourceKey(i) === "alio").length;
+    const cleaneyeTotal = archiveItems.length - alioTotal;
+
     // 현재 적용된 통계 범위 라벨
     const scopeParts = [];
+    if (aState.source === "alio") scopeParts.push("중앙공공기관");
+    if (aState.source === "cleaneye") scopeParts.push("지방공기업");
     if (aState.zone !== "all") scopeParts.push(ZONE_LABELS[aState.zone] || aState.zone);
     if (aState.year !== "all") scopeParts.push(`${aState.year}년`);
     if (aState.month !== "all") scopeParts.push(`${aState.month}월`);
@@ -687,6 +701,15 @@
         </div>
 
         <div class="filter-row">
+          <span class="filter-label">기관 구분</span>
+          <div class="chip-group" id="archive-source-chips">
+            <button type="button" class="chip ${aState.source === "all" ? "active" : ""}" data-asource="all">전체 (${archiveItems.length})</button>
+            <button type="button" class="chip ${aState.source === "alio" ? "active" : ""}" data-asource="alio">🏢 중앙공공기관 · 잡알리오 (${alioTotal})</button>
+            <button type="button" class="chip ${aState.source === "cleaneye" ? "active" : ""}" data-asource="cleaneye">🏛️ 지방공기업 · 클린아이 (${cleaneyeTotal})</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
           <span class="filter-label">수도권 권역</span>
           <div class="chip-group" id="archive-zone-chips">
             <button type="button" class="chip ${aState.zone === "all" ? "active" : ""}" data-azone="all">전체</button>
@@ -717,11 +740,13 @@
                 .slice(0, aState.visibleLimit)
                 .map((it) => {
                   const isOpen = it.status === "접수중";
+                  const isCleaneye = getItemSourceKey(it) === "cleaneye";
                   const atts = Array.isArray(it.attachments) ? it.attachments : [];
                   return `
                     <article class="archive-card ${isOpen ? "" : "is-closed-item"}">
                       <div class="card-badges">
                         <span class="badge badge-intern">📅 ${esc(it.year)}년 ${esc(it.month)}월</span>
+                        <span class="badge ${isCleaneye ? "badge-src-local" : "badge-src-central"}">${isCleaneye ? "🏛️ 지방공기업" : "🏢 중앙공공기관"}</span>
                         <span class="badge ${isOpen ? "badge-status-open" : "badge-status-closed"}">${isOpen ? "🟢 접수중" : "⛔ 마감"}</span>
                         <span class="badge ${it.has_written_test ? "badge-status-soon" : "badge-sev-any"}">${it.has_written_test ? "📝 필기 있음" : "✍️ 필기 없음"}</span>
                         ${it.has_regular_bonus ? '<span class="badge badge-disabled">⭐ 정규직 가점</span>' : ""}
@@ -762,7 +787,7 @@
                             )
                             .join("")}
                         </div>
-                        <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="origin-link">잡알리오 원문 ↗</a>
+                        <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" class="origin-link">${isCleaneye ? "클린아이 원문 ↗" : "잡알리오 원문 ↗"}</a>
                       </div>
                     </article>
                   `;
@@ -925,6 +950,14 @@
     root.querySelectorAll("#archive-year-chips .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         aState.year = btn.dataset.ayear;
+        aState.visibleLimit = 40;
+        render();
+      });
+    });
+
+    root.querySelectorAll("#archive-source-chips .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        aState.source = btn.dataset.asource;
         aState.visibleLimit = 40;
         render();
       });
