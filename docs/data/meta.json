@@ -1,36 +1,36 @@
 {
-  "updated_at": "2026-12-08 10:17",
+  "updated_at": "2026-12-08 10:27",
   "updated_date": "2026-12-08",
-  "duration_sec": 287.0,
+  "duration_sec": 270.7,
   "model": "opencode-go/deepseek-v4.1-flash",
-  "total_jobs": 772,
-  "new_jobs": 29,
-  "goyang_count": 63,
-  "nearby_count": 121,
+  "total_jobs": 786,
+  "new_jobs": 17,
+  "goyang_count": 64,
+  "nearby_count": 125,
   "remote_count": 231,
-  "attachments_read_count": 206,
+  "attachments_read_count": 220,
   "zone_counts": {
-    "고양시 관내": 63,
-    "인접 출퇴근": 121,
+    "고양시 관내": 64,
+    "인접 출퇴근": 125,
     "재택근무": 95,
-    "서울 기타": 249,
-    "경기 기타": 239,
-    "전국/기타": 6
+    "서울 기타": 253,
+    "경기 기타": 242,
+    "전국/기타": 7
   },
   "org_counts": {
-    "공공기관": 245,
+    "공공기관": 256,
     "대기업": 82,
-    "민간기업": 254,
+    "민간기업": 253,
     "복지·비영리": 112,
     "외국계": 34,
-    "지자체": 40,
+    "지자체": 43,
     "표준사업장": 6
   },
   "ai_stats": {
-    "cached": 14,
-    "ai_success": 13,
-    "ai_filtered_out": 5,
-    "fallback": 18
+    "cached": 0,
+    "ai_success": 23,
+    "ai_filtered_out": 0,
+    "fallback": 0
   },
   "sources": [
     {
@@ -70,7 +70,7 @@
       "name": "잡알리오",
       "status": "ok",
       "count": 150,
-      "elapsed_sec": 53.0,
+      "elapsed_sec": 0.0,
       "error": ""
     },
     {
@@ -78,7 +78,15 @@
       "name": "클린아이(지방공기업)",
       "status": "ok",
       "count": 23,
-      "elapsed_sec": 19.7,
+      "elapsed_sec": 0.0,
+      "error": ""
+    },
+    {
+      "id": "gojobs",
+      "name": "나라일터",
+      "status": "ok",
+      "count": 17,
+      "elapsed_sec": 103.0,
       "error": ""
     },
     {
