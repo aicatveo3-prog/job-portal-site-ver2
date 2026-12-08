@@ -79,9 +79,9 @@ def collect(limit: int = 50) -> List[RawJob]:
     candidates: List[dict] = []
 
     today = date.today()
-    s_date = (today - timedelta(days=92)).strftime("%Y-%m-%d")
-    e_date = today.strftime("%Y-%m-%d")
 
+    # 나라일터의 searchEdate는 마감일 상한으로 동작하므로 비워두고 기본 정렬(최근 게시일 순)로 수집해야
+    # 마감일이 오늘 이후인 '접수중' 공고가 누락되지 않음
     base_form = {
         "menuNo": "401",
         "searchJobsecode": "020",
@@ -100,8 +100,8 @@ def collect(limit: int = 50) -> List[RawJob]:
         "areanm": "전국",
         "searchWorkareaname": "전체",
         "searchOrdr": "",
-        "searchSdate": s_date,
-        "searchEdate": e_date,
+        "searchSdate": "",
+        "searchEdate": "",
     }
 
     # 1) 공식 '장애인 채용(구분모집)' 체크박스 최우선, 2) 키워드 '장애인' 보완
