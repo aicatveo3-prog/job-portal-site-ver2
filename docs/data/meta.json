@@ -1,36 +1,36 @@
 {
-  "updated_at": "2026-12-08 08:36",
+  "updated_at": "2026-12-08 10:17",
   "updated_date": "2026-12-08",
-  "duration_sec": 688.0,
+  "duration_sec": 287.0,
   "model": "opencode-go/deepseek-v4.1-flash",
-  "total_jobs": 743,
-  "new_jobs": 31,
+  "total_jobs": 773,
+  "new_jobs": 29,
   "goyang_count": 63,
-  "nearby_count": 116,
+  "nearby_count": 121,
   "remote_count": 231,
-  "attachments_read_count": 186,
+  "attachments_read_count": 206,
   "zone_counts": {
     "고양시 관내": 63,
-    "인접 출퇴근": 116,
+    "인접 출퇴근": 121,
     "재택근무": 95,
-    "서울 기타": 234,
-    "경기 기타": 230,
-    "전국/기타": 5
+    "서울 기타": 249,
+    "경기 기타": 239,
+    "전국/기타": 6
   },
   "org_counts": {
-    "민간기업": 253,
-    "공공기관": 219,
+    "공공기관": 245,
     "대기업": 82,
-    "복지·비영리": 111,
+    "민간기업": 254,
+    "복지·비영리": 112,
     "외국계": 34,
-    "지자체": 38,
+    "지자체": 40,
     "표준사업장": 6
   },
   "ai_stats": {
-    "cached": 38,
-    "ai_success": 82,
-    "ai_filtered_out": 40,
-    "fallback": 12
+    "cached": 14,
+    "ai_success": 13,
+    "ai_filtered_out": 5,
+    "fallback": 18
   },
   "sources": [
     {
@@ -38,7 +38,7 @@
       "name": "고양시 일자리망",
       "status": "ok",
       "count": 26,
-      "elapsed_sec": 36.2,
+      "elapsed_sec": 0.0,
       "error": ""
     },
     {
@@ -46,7 +46,7 @@
       "name": "한국장애인고용공단",
       "status": "ok",
       "count": 185,
-      "elapsed_sec": 56.3,
+      "elapsed_sec": 0.0,
       "error": ""
     },
     {
@@ -54,7 +54,7 @@
       "name": "고용24",
       "status": "ok",
       "count": 90,
-      "elapsed_sec": 25.7,
+      "elapsed_sec": 0.0,
       "error": ""
     },
     {
@@ -62,15 +62,23 @@
       "name": "서울시장애인일자리센터",
       "status": "ok",
       "count": 118,
-      "elapsed_sec": 11.8,
+      "elapsed_sec": 0.0,
       "error": ""
     },
     {
       "id": "alio",
       "name": "잡알리오",
       "status": "ok",
-      "count": 144,
-      "elapsed_sec": 55.4,
+      "count": 150,
+      "elapsed_sec": 53.0,
+      "error": ""
+    },
+    {
+      "id": "cleaneye",
+      "name": "클린아이(지방공기업)",
+      "status": "ok",
+      "count": 24,
+      "elapsed_sec": 19.7,
       "error": ""
     },
     {
@@ -78,7 +86,7 @@
       "name": "사람인",
       "status": "ok",
       "count": 54,
-      "elapsed_sec": 14.9,
+      "elapsed_sec": 0.0,
       "error": ""
     },
     {
@@ -86,7 +94,7 @@
       "name": "모두의잡",
       "status": "ok",
       "count": 70,
-      "elapsed_sec": 14.8,
+      "elapsed_sec": 0.0,
       "error": ""
     },
     {
@@ -94,7 +102,7 @@
       "name": "잡아바",
       "status": "ok",
       "count": 71,
-      "elapsed_sec": 0.4,
+      "elapsed_sec": 0.0,
       "error": ""
     }
   ]
