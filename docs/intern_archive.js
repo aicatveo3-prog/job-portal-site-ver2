@@ -1,6 +1,85 @@
 (() => {
   "use strict";
 
+  // 공통 스마트 검색 유틸 (메인 목록 + 5년 아카이브 공용)
+  // - 쉼표(,) 또는 | 구분: OR 검색 (예: "서울시설공단, 킨텍스")
+  // - 띄어쓰기 구분: AND 검색 (예: "고양 사무보조")
+  // - 공백/괄호/(주) 무시 + 자주 쓰는 기관 약칭 자동 확장
+  const SEARCH_ALIASES = {
+    "한전": ["한국전력공사", "한국전력"],
+    "코레일": ["한국철도공사", "코레일"],
+    "킨텍스": ["킨텍스", "kintex"],
+    "kintex": ["킨텍스", "kintex"],
+    "코트라": ["대한무역투자진흥공사", "kotra"],
+    "kotra": ["대한무역투자진흥공사", "kotra"],
+    "산은": ["한국산업은행", "산업은행"],
+    "건보": ["국민건강보험공단", "건강보험공단"],
+    "근복": ["근로복지공단"],
+    "심평원": ["건강보험심사평가원"],
+    "서교공": ["서울교통공사"],
+    "서시공": ["서울시설공단"],
+    "gh": ["경기주택도시공사", "gh"],
+    "sh": ["서울주택도시공사", "sh공사"],
+    "lh": ["한국토지주택공사", "lh"],
+    "폴리텍": ["학교법인한국폴리텍", "폴리텍"],
+    "보훈공단": ["한국보훈복지의료공단", "보훈병원"],
+    "교통안전공단": ["한국교통안전공단"],
+    "장고공": ["한국장애인고용공단"],
+    "컴활": ["컴퓨터활용능력", "컴활"],
+    "한능검": ["한국사능력검정", "한국사"],
+    "nipa": ["정보통신산업진흥원", "nipa"],
+  };
+
+  function normSearchText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/\(주\)|주식회사|\(재\)|재단법인|\(사\)|사단법인/g, " ")
+      .replace(/[·•ㆍ\-_/()\[\]{}.,:;'"`~!?]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function compactText(str) {
+    return normSearchText(str).replace(/\s+/g, "");
+  }
+
+  function matchesToken(hayNorm, hayCompact, rawToken) {
+    const tNorm = normSearchText(rawToken);
+    if (!tNorm) return true;
+    const tComp = tNorm.replace(/\s+/g, "");
+    const variants = SEARCH_ALIASES[tComp] || SEARCH_ALIASES[tNorm] || [tNorm];
+    return variants.some((v) => {
+      const vn = normSearchText(v);
+      const vc = vn.replace(/\s+/g, "");
+      return hayNorm.includes(vn) || (vc.length >= 2 && hayCompact.includes(vc));
+    });
+  }
+
+  function matchesQuery(haystackRaw, queryRaw) {
+    const q = String(queryRaw || "").trim();
+    if (!q) return true;
+    const hayNorm = normSearchText(haystackRaw);
+    const hayCompact = hayNorm.replace(/\s+/g, "");
+
+    // 쉼표(,) 또는 | 로 나눈 그룹 중 하나라도 만족하면 OK (OR)
+    const orGroups = q
+      .split(/[,|]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (!orGroups.length) return true;
+
+    return orGroups.some((group) => {
+      // 한 그룹 내 띄어쓰기 단어는 모두 포함되어야 함 (AND)
+      const andTokens = group.split(/\s+/).filter(Boolean);
+      return andTokens.every((tok) => matchesToken(hayNorm, hayCompact, tok));
+    });
+  }
+
+  window.SmartJobSearch = {
+    matchesQuery,
+    normSearchText,
+  };
+
   let archiveData = null;
   let archiveItems = [];
   let loaded = false;
@@ -115,29 +194,34 @@
     return "alio";
   }
 
+  function buildArchiveHaystack(item) {
+    return [
+      item.company,
+      item.title,
+      item.location,
+      item.distance_zone,
+      item.source,
+      item.duties,
+      item.selection_process,
+      item.regular_bonus,
+      item.preferred_certs,
+      item.disability_condition,
+      item.work_period,
+      item.salary_text,
+      item.recruit_count,
+      ...(item.tips || []),
+    ].join(" ");
+  }
+
   function matchesCommonFilters(item) {
     if (aState.source !== "all" && getItemSourceKey(item) !== aState.source) return false;
     if (!matchesZone(item, aState.zone)) return false;
     if (aState.noWritten && item.has_written_test) return false;
     if (aState.hasBonus && !item.has_regular_bonus) return false;
     if (aState.onlyOpen && item.status !== "접수중") return false;
-    const q = aState.query.trim().toLowerCase();
+    const q = aState.query.trim();
     if (q) {
-      const hay = [
-        item.company,
-        item.title,
-        item.location,
-        item.duties,
-        item.selection_process,
-        item.regular_bonus,
-        item.preferred_certs,
-        item.disability_condition,
-        item.work_period,
-        ...(item.tips || []),
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!hay.includes(q)) return false;
+      if (!matchesQuery(buildArchiveHaystack(item), q)) return false;
     }
     return true;
   }
@@ -684,13 +768,31 @@
 
       <section class="archive-filters" aria-label="아카이브 필터">
         <div class="archive-search-row">
-          <input type="search" id="archive-search" value="${esc(aState.query)}" placeholder="기관명, 직무, 우대 자격증(컴활·한국사), 전형절차 검색..." autocomplete="off" />
+          <input type="search" id="archive-search" list="job-search-suggestions" value="${esc(aState.query)}" placeholder="기관명·직무·자격증 검색 (쉼표로 여러 개: 서울시설공단, 킨텍스 / 띄어쓰기: 서울 컴활)" autocomplete="off" />
           <select id="archive-sort" aria-label="아카이브 정렬">
             <option value="latest" ${aState.sort === "latest" ? "selected" : ""}>최신 연·월순</option>
             <option value="salary_desc" ${aState.sort === "salary_desc" ? "selected" : ""}>월 보수 높은순</option>
             <option value="company_asc" ${aState.sort === "company_asc" ? "selected" : ""}>기관명 가나다순</option>
           </select>
         </div>
+        ${(() => {
+          const qTrim = aState.query.trim();
+          if (!qTrim) return "";
+          const totalInArchiveNoFilter = archiveItems.filter((it) => matchesQuery(buildArchiveHaystack(it), qTrim)).length;
+          const mainMatches = window.MainJobView ? window.MainJobView.countMatches(qTrim) : 0;
+          const parts = [];
+          if (totalInArchiveNoFilter > filtered.length) {
+            parts.push(
+              `<span class="ssb-item">💡 아카이브 필터를 해제하면 총 <strong>${totalInArchiveNoFilter}건</strong>이 검색됩니다. <button type="button" class="ssb-btn" id="archive-clear-all-filters">필터 풀고 ${totalInArchiveNoFilter}건 보기</button></span>`
+            );
+          }
+          if (mainMatches > 0) {
+            parts.push(
+              `<span class="ssb-item">📋 최근 3개월 전체 채용공고(정규직·계약직 포함)에서도 <strong>${mainMatches}건</strong> 발견! <button type="button" class="ssb-btn ssb-btn-accent" id="archive-jump-main">메인 목록에서 ${mainMatches}건 보기 →</button></span>`
+            );
+          }
+          return parts.length ? `<div class="smart-search-banner">${parts.join("")}</div>` : "";
+        })()}
 
         <div class="filter-row">
           <span class="filter-label">모집 연도</span>
@@ -981,11 +1083,34 @@
     const sortEl = document.getElementById("archive-sort");
     if (sortEl) sortEl.addEventListener("change", (e) => { aState.sort = e.target.value; render(); });
 
+    const clearArchiveFiltersBtn = document.getElementById("archive-clear-all-filters");
+    if (clearArchiveFiltersBtn) {
+      clearArchiveFiltersBtn.addEventListener("click", () => {
+        aState.year = "all";
+        aState.month = "all";
+        aState.zone = "all";
+        aState.source = "all";
+        aState.noWritten = false;
+        aState.hasBonus = false;
+        aState.onlyOpen = false;
+        aState.visibleLimit = 40;
+        render();
+      });
+    }
+
+    const jumpMainBtn = document.getElementById("archive-jump-main");
+    if (jumpMainBtn && window.MainJobView) {
+      jumpMainBtn.addEventListener("click", () => {
+        window.MainJobView.searchAll(aState.query);
+      });
+    }
+
     const searchEl = document.getElementById("archive-search");
     if (searchEl) {
       searchEl.addEventListener("input", (e) => {
         const pos = e.target.selectionStart;
         aState.query = e.target.value;
+        aState.visibleLimit = 40;
         render();
         const nextInput = document.getElementById("archive-search");
         if (nextInput) {
@@ -1007,6 +1132,27 @@
     init: loadArchiveData,
     show: async () => {
       await loadArchiveData();
+      render();
+    },
+    countMatches: (query) => {
+      const q = String(query || "").trim();
+      if (!q || !archiveItems.length) return 0;
+      return archiveItems.filter((it) => matchesQuery(buildArchiveHaystack(it), q)).length;
+    },
+    getCompanies: () => {
+      return [...new Set(archiveItems.map((i) => i.company).filter(Boolean))];
+    },
+    openWithQuery: async (query) => {
+      await loadArchiveData();
+      aState.query = String(query || "");
+      aState.year = "all";
+      aState.month = "all";
+      aState.zone = "all";
+      aState.source = "all";
+      aState.noWritten = false;
+      aState.hasBonus = false;
+      aState.onlyOpen = false;
+      aState.visibleLimit = 40;
       render();
     },
   };

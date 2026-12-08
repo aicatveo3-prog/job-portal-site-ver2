@@ -89,12 +89,15 @@
           <input
             type="search"
             id="search-input"
-            placeholder="기업명, 직무(예: 사무보조, 데이터, 행정보조), 지역(일산, 삼송, 마포), 태그 검색..."
+            list="job-search-suggestions"
+            placeholder="기관명·직무·지역 검색 (쉼표로 여러 개: 서울시설공단, 킨텍스 / 띄어쓰기: 고양 사무보조)"
             autocomplete="off"
           />
+          <datalist id="job-search-suggestions"></datalist>
         </div>
         <button type="button" class="reset-btn" id="reset-filters-btn">필터 초기화</button>
       </div>
+      <div id="smart-search-banner" class="smart-search-banner" aria-live="polite" hidden></div>
 
       <!-- 생활권 필터 -->
       <div class="filter-row">

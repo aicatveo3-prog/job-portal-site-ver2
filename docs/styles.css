@@ -1782,6 +1782,55 @@ html[data-contrast="high"] .archive-more-btn { background: #ffea00; color: #0000
 html[data-contrast="high"] .badge-src-central { background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; }
 html[data-contrast="high"] .badge-src-local { background: #451a03; color: #ffea00; border: 1px solid #ffea00; }
 
+/* 스마트 통합 검색 안내 배너 */
+.smart-search-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary);
+  font-size: 0.88em;
+  color: var(--text);
+}
+.smart-search-banner[hidden] { display: none; }
+.ssb-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ssb-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.88em;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ssb-btn:hover { background: var(--primary); color: #ffffff; }
+.ssb-btn-accent {
+  background: var(--primary);
+  color: #ffffff;
+}
+.ssb-btn-accent:hover { background: var(--primary-hover); }
+html[data-contrast="high"] .smart-search-banner {
+  background: #1a1a00;
+  border-color: #ffea00;
+  color: #ffffff;
+}
+html[data-contrast="high"] .ssb-btn,
+html[data-contrast="high"] .ssb-btn-accent {
+  background: #ffea00;
+  color: #000000;
+  border-color: #ffea00;
+}
+
 .archive-empty,
 .archive-no-match {
   background: var(--surface);

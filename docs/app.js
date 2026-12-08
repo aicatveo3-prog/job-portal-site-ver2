@@ -392,8 +392,153 @@
     });
   }
 
+  function buildMainJobHaystack(job) {
+    return [
+      job.title,
+      job.company,
+      job.location,
+      job.distance_zone,
+      job.org_type,
+      job.employment_type,
+      job.disability_type,
+      job.duties,
+      job.qualifications,
+      job.apply_method,
+      job.work_hours,
+      job.salary_text,
+      job.contract_period,
+      job.disability_severity,
+      job.disability_detail,
+      (job.raw_excerpt || "").slice(0, 700),
+      ...(job.tags || []),
+      ...(job.easy_summary || []),
+      ...(job.sources || []),
+    ].join(" ");
+  }
+
+  function matchesMainJobQuery(job, query) {
+    const q = String(query || "").trim();
+    if (!q) return true;
+    const hay = buildMainJobHaystack(job);
+    if (window.SmartJobSearch && typeof window.SmartJobSearch.matchesQuery === "function") {
+      return window.SmartJobSearch.matchesQuery(hay, q);
+    }
+    return hay.toLowerCase().includes(q.toLowerCase());
+  }
+
+  function populateSearchSuggestions() {
+    const dl = document.getElementById("job-search-suggestions");
+    if (!dl) return;
+    const set = new Set([
+      "서울시설공단", "킨텍스", "서울교통공사", "고양도시관리공사", "한국전력공사",
+      "한국교통안전공단", "근로복지공단", "한국보훈복지의료공단", "경기주택도시공사",
+      "사무보조", "행정보조", "청년인턴", "재택근무", "도서관", "데이터",
+    ]);
+    allJobs.forEach((j) => {
+      if (j.company) set.add(j.company);
+    });
+    if (window.InternArchiveView && typeof window.InternArchiveView.getCompanies === "function") {
+      window.InternArchiveView.getCompanies().forEach((c) => {
+        if (c) set.add(c);
+      });
+    }
+    const sorted = [...set].sort((a, b) => a.localeCompare(b, "ko"));
+    dl.innerHTML = sorted.map((v) => `<option value="${escapeHtml(v)}"></option>`).join("");
+  }
+
+  function renderSmartSearchBanner(visibleCount) {
+    const banner = document.getElementById("smart-search-banner");
+    if (!banner) return;
+    const q = state.query.trim();
+    if (!q) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+
+    const unfilteredMainCnt = allJobs.filter((j) => matchesMainJobQuery(j, q)).length;
+    const archiveCnt =
+      window.InternArchiveView && typeof window.InternArchiveView.countMatches === "function"
+        ? window.InternArchiveView.countMatches(q)
+        : 0;
+
+    const parts = [];
+    if (unfilteredMainCnt > visibleCount) {
+      const hiddenCnt = unfilteredMainCnt - visibleCount;
+      parts.push(`
+        <span class="ssb-item">
+          💡 현재 필터(접수중·전일제·경증 등)에 가려진 최근 공고 <strong>${hiddenCnt}건</strong>이 더 있습니다.
+          <button type="button" class="ssb-btn" id="ssb-relax-main">필터 풀고 ${unfilteredMainCnt}건 보기</button>
+        </span>
+      `);
+    }
+    if (archiveCnt > 0) {
+      parts.push(`
+        <span class="ssb-item">
+          🎓 <strong>청년인턴 5년 아카이브(2022~2026)</strong>에서 <strong>'${escapeHtml(q)}'</strong> 관련 공고 <strong>${archiveCnt}건</strong> 발견!
+          <button type="button" class="ssb-btn ssb-btn-accent" id="ssb-jump-archive">5년 아카이브에서 ${archiveCnt}건 바로 보기 →</button>
+        </span>
+      `);
+    }
+
+    if (!parts.length) {
+      banner.hidden = true;
+      banner.innerHTML = "";
+      return;
+    }
+
+    banner.innerHTML = parts.join("");
+    banner.hidden = false;
+
+    const relaxBtn = document.getElementById("ssb-relax-main");
+    if (relaxBtn) {
+      relaxBtn.addEventListener("click", () => {
+        state.zone = "all";
+        state.org = "all";
+        state.status = "all";
+        state.worktype = "all";
+        state.severity = "all";
+        state.contract = "all";
+        state.sourceId = "all";
+        state.onlyNew = false;
+        state.toggles = {
+          youth_intern: false,
+          welfare_job: false,
+          remote: false,
+          disabled_only: false,
+          hide_restricted: false,
+          saved_only: false,
+        };
+        syncUiAndRender();
+      });
+    }
+
+    const jumpBtn = document.getElementById("ssb-jump-archive");
+    if (jumpBtn) {
+      jumpBtn.addEventListener("click", async () => {
+        state.view = "archive";
+        const mapBtns = [
+          ["view-list-btn", "list"],
+          ["view-map-btn", "map"],
+          ["view-archive-btn", "archive"],
+        ];
+        mapBtns.forEach(([id, v]) => {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          const isAct = v === "archive";
+          btn.classList.toggle("active", isAct);
+          btn.setAttribute("aria-pressed", String(isAct));
+        });
+        renderJobs();
+        if (window.InternArchiveView && typeof window.InternArchiveView.openWithQuery === "function") {
+          await window.InternArchiveView.openWithQuery(q);
+        }
+      });
+    }
+  }
+
   function getFilteredJobs() {
-    const q = state.query.trim().toLowerCase();
+    const q = state.query.trim();
     let list = allJobs.filter((job) => {
       const appSt = computeApplicationStatus(job);
       if (state.status === "active" && appSt.code === "closed") return false;
@@ -444,24 +589,7 @@
       if (state.toggles.saved_only && !savedIds.has(job.id)) return false;
 
       if (q) {
-        const hay = [
-          job.title,
-          job.company,
-          job.location,
-          job.org_type,
-          job.duties,
-          job.work_hours,
-          job.salary_text,
-          job.contract_period,
-          job.disability_severity,
-          job.disability_detail,
-          ...(job.tags || []),
-          ...(job.easy_summary || []),
-          ...(job.sources || []),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
+        if (!matchesMainJobQuery(job, q)) return false;
       }
       return true;
     });
@@ -523,6 +651,7 @@
     if (sortWrap) sortWrap.hidden = false;
 
     summaryEl.textContent = `검색 결과 ${list.length}건 (전체 ${allJobs.length}건)`;
+    renderSmartSearchBanner(list.length);
 
     // 지도 보기 모드일 때는 지도 업데이트
     if (state.view === "map") {
@@ -966,7 +1095,7 @@
     saveIdsToStorage();
     bindEvents();
     if (window.InternArchiveView) {
-      window.InternArchiveView.init();
+      await window.InternArchiveView.init();
     }
 
     // http(s) 환경(GitHub Pages / 로컬 서버)에서는 최신 JSON을 fetch하고,
@@ -982,6 +1111,7 @@
           allJobs = await jobsRes.json();
           if (metaRes.ok) metaData = await metaRes.json();
           renderMeta();
+          populateSearchSuggestions();
           syncUiAndRender();
           return;
         }
@@ -994,6 +1124,7 @@
       allJobs = window.__JOBS_DATA__;
       metaData = window.__META_DATA__ || null;
       renderMeta();
+      populateSearchSuggestions();
       syncUiAndRender();
       return;
     }
@@ -1001,6 +1132,37 @@
     document.getElementById("result-summary").textContent =
       "아직 수집된 공고 데이터가 없습니다. 먼저 '공고_지금수집하기.bat'을 실행해 주세요.";
   }
+
+  window.MainJobView = {
+    countMatches: (query) => {
+      const q = String(query || "").trim();
+      if (!q || !allJobs.length) return 0;
+      return allJobs.filter((j) => matchesMainJobQuery(j, q)).length;
+    },
+    searchAll: (query) => {
+      state.query = String(query || "");
+      state.zone = "all";
+      state.org = "all";
+      state.status = "all";
+      state.worktype = "all";
+      state.severity = "all";
+      state.contract = "all";
+      state.sourceId = "all";
+      state.onlyNew = false;
+      state.toggles = {
+        youth_intern: false,
+        welfare_job: false,
+        remote: false,
+        disabled_only: false,
+        hide_restricted: false,
+        saved_only: false,
+      };
+      const inp = document.getElementById("search-input");
+      if (inp) inp.value = state.query;
+      setActiveView("list");
+      syncUiAndRender();
+    },
+  };
 
   window.formatSalaryDisplay = formatSalaryDisplay;
   window.computeApplicationStatus = computeApplicationStatus;
