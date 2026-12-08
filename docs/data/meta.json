@@ -3,7 +3,7 @@
   "updated_date": "2026-12-08",
   "duration_sec": 287.0,
   "model": "opencode-go/deepseek-v4.1-flash",
-  "total_jobs": 773,
+  "total_jobs": 772,
   "new_jobs": 29,
   "goyang_count": 63,
   "nearby_count": 121,
@@ -77,7 +77,7 @@
       "id": "cleaneye",
       "name": "클린아이(지방공기업)",
       "status": "ok",
-      "count": 24,
+      "count": 23,
       "elapsed_sec": 19.7,
       "error": ""
     },

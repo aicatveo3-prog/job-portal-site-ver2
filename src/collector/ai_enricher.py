@@ -44,7 +44,7 @@ def _save_cache(cache: Dict[str, dict]) -> None:
 
 def _infer_org_type(company: str, title: str, text: str, source_id: str) -> str:
     combined = f"{company} {title} {text[:800]}"
-    if source_id == "alio" or any(
+    if source_id in ("alio", "cleaneye") or any(
         k in combined for k in ("공사", "공단", "연구원", "진흥원", "공공기관", "재단법인", "산하기관", "국립", "한국철도", "한국전력")
     ):
         return "공공기관"
@@ -134,8 +134,13 @@ def _infer_residency_restriction(title: str, text: str) -> str:
 
 def _infer_disability_type(title: str, emp_raw: str, text: str, source_id: str) -> str:
     combined = f"{title} {emp_raw} {text[:1000]}"
-    if "제한경쟁" in combined:
+    if "제한경쟁" in combined and "보훈제한경쟁" not in combined and "보훈 제한경쟁" not in combined:
         return "공공 제한경쟁"
+    if any(
+        k in title
+        for k in ("장애인 청년인턴", "장애인 인턴", "장애인근로자", "장애전형", "장애인전형", "장애인 전용", "장애인전용")
+    ):
+        return "공공 제한경쟁" if source_id in ("alio", "cleaneye") else "장애인만 채용"
     if "장애인만 채용" in combined or "장애인 전형" in combined or "장애인전형" in combined or "장애인 전용" in combined:
         return "장애인만 채용"
     if "병행채용" in combined:
