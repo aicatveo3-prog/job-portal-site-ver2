@@ -1,92 +1,92 @@
 {
-  "updated_at": "2026-12-08 10:30",
-  "updated_date": "2026-12-08",
-  "duration_sec": 129.8,
+  "updated_at": "2026-12-09 08:38",
+  "updated_date": "2026-12-09",
+  "duration_sec": 900.6,
   "model": "opencode-go/deepseek-v4.1-flash",
-  "total_jobs": 792,
-  "new_jobs": 4,
-  "goyang_count": 65,
-  "nearby_count": 127,
-  "remote_count": 231,
-  "attachments_read_count": 225,
+  "total_jobs": 831,
+  "new_jobs": 28,
+  "goyang_count": 68,
+  "nearby_count": 134,
+  "remote_count": 236,
+  "attachments_read_count": 246,
   "zone_counts": {
-    "고양시 관내": 65,
-    "인접 출퇴근": 127,
+    "고양시 관내": 68,
+    "인접 출퇴근": 134,
     "재택근무": 95,
-    "서울 기타": 252,
-    "경기 기타": 245,
+    "서울 기타": 266,
+    "경기 기타": 260,
     "전국/기타": 8
   },
   "org_counts": {
-    "공공기관": 262,
-    "대기업": 82,
-    "민간기업": 253,
-    "복지·비영리": 112,
-    "외국계": 34,
-    "지자체": 43,
+    "민간기업": 263,
+    "복지·비영리": 117,
+    "공공기관": 280,
+    "대기업": 86,
+    "지자체": 46,
+    "외국계": 33,
     "표준사업장": 6
   },
   "ai_stats": {
-    "cached": 0,
-    "ai_success": 20,
-    "ai_filtered_out": 0,
-    "fallback": 0
+    "cached": 57,
+    "ai_success": 111,
+    "ai_filtered_out": 37,
+    "fallback": 12
   },
   "sources": [
     {
       "id": "goyang",
       "name": "고양시 일자리망",
       "status": "ok",
-      "count": 26,
-      "elapsed_sec": 0.0,
+      "count": 28,
+      "elapsed_sec": 16.0,
       "error": ""
     },
     {
       "id": "kead",
       "name": "한국장애인고용공단",
       "status": "ok",
-      "count": 185,
-      "elapsed_sec": 0.0,
+      "count": 198,
+      "elapsed_sec": 44.9,
       "error": ""
     },
     {
       "id": "work24",
       "name": "고용24",
       "status": "ok",
-      "count": 90,
-      "elapsed_sec": 0.0,
+      "count": 98,
+      "elapsed_sec": 21.9,
       "error": ""
     },
     {
       "id": "jobcnt",
       "name": "서울시장애인일자리센터",
       "status": "ok",
-      "count": 118,
-      "elapsed_sec": 0.0,
+      "count": 121,
+      "elapsed_sec": 14.7,
       "error": ""
     },
     {
       "id": "alio",
       "name": "잡알리오",
       "status": "ok",
-      "count": 150,
-      "elapsed_sec": 0.0,
+      "count": 155,
+      "elapsed_sec": 53.2,
       "error": ""
     },
     {
       "id": "cleaneye",
       "name": "클린아이(지방공기업)",
       "status": "ok",
-      "count": 23,
-      "elapsed_sec": 0.0,
+      "count": 30,
+      "elapsed_sec": 21.0,
       "error": ""
     },
     {
       "id": "gojobs",
       "name": "나라일터",
       "status": "ok",
-      "count": 23,
-      "elapsed_sec": 45.0,
+      "count": 28,
+      "elapsed_sec": 47.4,
       "error": ""
     },
     {
@@ -94,15 +94,15 @@
       "name": "사람인",
       "status": "ok",
       "count": 54,
-      "elapsed_sec": 0.0,
+      "elapsed_sec": 15.0,
       "error": ""
     },
     {
       "id": "modoojob",
       "name": "모두의잡",
       "status": "ok",
-      "count": 70,
-      "elapsed_sec": 0.0,
+      "count": 71,
+      "elapsed_sec": 16.8,
       "error": ""
     },
     {
@@ -110,7 +110,7 @@
       "name": "잡아바",
       "status": "ok",
       "count": 71,
-      "elapsed_sec": 0.0,
+      "elapsed_sec": 0.3,
       "error": ""
     }
   ]
