@@ -368,7 +368,8 @@ def collect_cleaneye_intern_list(
 
         for w_idx, (yr, s_date, e_date) in enumerate(windows, 1):
             pub_s = s_date.replace(".", "-")
-            pub_e = e_date.replace(".", "-")
+            # 클린아이 pubEndDate는 접수마감일 상한이므로, 올해 공고는 마감일이 오늘 이후(연말·내년 초)인 진행중 공고까지 포함
+            pub_e = f"{yr + 1}-03-31" if yr == today.year else e_date.replace(".", "-")
             yr_found = 0
             page = 1
             while page <= 50:

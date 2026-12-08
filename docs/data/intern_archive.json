@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-08 09:47",
+  "updated_at": "2026-12-08 09:50",
   "model": "opencode-go/deepseek-v4.1-flash",
   "years": 5,
   "area_scope": "수도권(고양·서울·경기·재택) · 잡알리오+클린아이(지방공기업)",
   "sources": {
     "잡알리오": 1007,
-    "클린아이(지방공기업)": 23
+    "클린아이(지방공기업)": 25
   },
-  "total_scanned": 1672,
-  "total_matched": 1030,
-  "elapsed_sec": 657.0,
+  "total_scanned": 1673,
+  "total_matched": 1032,
+  "elapsed_sec": 183.3,
   "items": [
     {
       "id": "alio_intern_307899",
@@ -65,6 +65,61 @@
         {
           "name": "기타 (장애인 제한경쟁).pdf",
           "url": "https://www.alio.go.kr/download/download.json?fileNo=3093090"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
+      "id": "cleaneye_intern_ce-2026-B000540-000003",
+      "source": "클린아이(지방공기업)",
+      "year": 2026,
+      "month": 12,
+      "company": "경기신용보증재단",
+      "title": "2026년 경기신용보증재단 제1차 장애인 청년인턴(체험형) 자체채용",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000540&entSeq=000003",
+      "location": "경기도 수원시 영통구 (재단 승인 장소)",
+      "distance_zone": "경기 기타",
+      "distance_rank": 5,
+      "is_remote": false,
+      "posted_date": "2026-12-03",
+      "application_start": "2026-12-03",
+      "deadline": "2026-12-13",
+      "status": "접수중",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 제한경쟁 8명 (전체 8명)",
+      "competition_info": "미공개",
+      "work_period": "약 6개월 (2026.12.16~2027.06.18)",
+      "salary_text": "만근 기준 월 1,364,475원 (경기도 생활임금 수준)",
+      "salary_monthly_krw": 136,
+      "work_hours": "주 5일, 1일 4시간 (시간제, 겸직 불가)",
+      "selection_process": "서류전형(적격자 전원 선발) → 면접시험(1배수)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 제한경쟁 · 등록장애인(장애인증명서 제출 가능자)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 18세~만 34세 (제대군인 최대 3년 연장)",
+      "preferred_certs": "취업지원대상자(국가유공자)·저소득층 가산점",
+      "duties": "온라인 불법 신용보증 브로커 게시물 탐지, 재단 관련 온라인 게시물·기사 수집, 홍보물 자료 편집·디자인",
+      "tips": [
+        "한국장애인고용공단에서 추천·통보한 자만 지원 가능하므로 공단 취업지원부를 통해 사전 추천 절차를 먼저 확인할 것.",
+        "서류는 적격자 전원 선발이고 면접에서 재단이해도·직무전문성·직업윤리를 보므로 재단 사업(지역신용보증) 이해와 직무 연계 경험을 준비할 것.",
+        "1일 4시간 시간제·겸직 불가, 정규직 전환 없는 체험형 조건을 감안해 경력 활용 계획을 세울 것."
+      ],
+      "attachments": [
+        {
+          "name": "1. 2026년 제1차 장애인 청년인턴(체험형) 자체채용 공고문.pdf",
+          "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000540&entSeq=000003"
+        },
+        {
+          "name": "2-1. 입사지원서.hwpx",
+          "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000540&entSeq=000003"
+        },
+        {
+          "name": "2-2. 블라인드 입사지원서 작성 가이드라인.pdf",
+          "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=B000540&entSeq=000003"
         }
       ],
       "attachment_read": true,
@@ -303,65 +358,6 @@
       "source": "잡알리오"
     },
     {
-      "id": "alio_intern_306900",
-      "year": 2026,
-      "month": 11,
-      "company": "공무원연금공단",
-      "title": "사회형평적 체험형 청년인턴 채용(3차)",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=306900",
-      "location": "서울·제주 (장애 전형: 수도권 4명·제주권 1명)",
-      "distance_zone": "서울 기타",
-      "distance_rank": 4,
-      "is_remote": false,
-      "posted_date": "2026-11-10",
-      "application_start": "2026-11-10",
-      "deadline": "2026-11-24",
-      "status": "마감",
-      "is_disabled_restricted": true,
-      "is_experiential_intern": true,
-      "recruit_count": "장애 5명 (전체 9명 중, 수도권 4·제주권 1)",
-      "competition_info": "미공개",
-      "work_period": "약 7개월 (2026.12.11~2027.06.30, 우수인턴 3개월 연장 가능)",
-      "salary_text": "월 1,084,000원 (장애 전형 반일제, 세전 / 2027년부터 최저임금 반영)",
-      "salary_monthly_krw": 108,
-      "work_hours": "주 20시간, 1일 4시간 (반일제, 오전 09:00~13:30 또는 오후 13:30~18:00 선택)",
-      "selection_process": "서류전형(적격심사) → 면접전형(비대면) → 최종합격",
-      "has_written_test": false,
-      "regular_bonus": "우수인턴 선정 시 3년 이내 신입직원 채용 서류전형 면제 1회 부여",
-      "has_regular_bonus": true,
-      "disability_condition": "장애 전형 별도모집(구분모집) · 「장애인고용촉진 및 직업재활법」 제2조 등록장애인",
-      "disability_severity": "중증·경증 무관",
-      "age_limit": "만 18세 이상 만 34세 이하 (1991.11.25~2008.11.24 출생, 제대군인 연장)",
-      "preferred_certs": "중증장애인(면접 3%)·취업지원대상자·북한이탈주민·한부모·다문화 가점 (최대 10점)",
-      "duties": "연금·재해보상 등 행정업무 지원",
-      "tips": [
-        "장애 전형이 별도 모집되므로 반드시 '장애' 전형으로 지원하고 중복지원은 불합격 처리됨에 유의",
-        "장애 전형은 반일제(주 20시간) 근무로 보수가 낮은 대신 우수인턴 시 신입채용 서류전형 면제 혜택이 큼",
-        "중증장애인은 면접 가점이 있으므로 중증장애인확인서 등 증빙을 준비"
-      ],
-      "attachments": [
-        {
-          "name": "사회형평적 체험형 청년인턴 채용 공고(3차).pdf",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086286"
-        },
-        {
-          "name": "[별첨4] 입사지원서.hwpx",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086287"
-        },
-        {
-          "name": "[별첨1] 직무 설명자료.pdf",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086288"
-        },
-        {
-          "name": "기타 별첨자료(공무원연금공단).zip",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086289"
-        }
-      ],
-      "attachment_read": true,
-      "ai_processed": true,
-      "source": "잡알리오"
-    },
-    {
       "id": "alio_intern_307897",
       "source": "잡알리오",
       "year": 2026,
@@ -419,6 +415,65 @@
       ],
       "attachment_read": true,
       "ai_processed": true
+    },
+    {
+      "id": "alio_intern_306900",
+      "year": 2026,
+      "month": 11,
+      "company": "공무원연금공단",
+      "title": "사회형평적 체험형 청년인턴 채용(3차)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=306900",
+      "location": "서울·제주 (장애 전형: 수도권 4명·제주권 1명)",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2026-11-10",
+      "application_start": "2026-11-10",
+      "deadline": "2026-11-24",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애 5명 (전체 9명 중, 수도권 4·제주권 1)",
+      "competition_info": "미공개",
+      "work_period": "약 7개월 (2026.12.11~2027.06.30, 우수인턴 3개월 연장 가능)",
+      "salary_text": "월 1,084,000원 (장애 전형 반일제, 세전 / 2027년부터 최저임금 반영)",
+      "salary_monthly_krw": 108,
+      "work_hours": "주 20시간, 1일 4시간 (반일제, 오전 09:00~13:30 또는 오후 13:30~18:00 선택)",
+      "selection_process": "서류전형(적격심사) → 면접전형(비대면) → 최종합격",
+      "has_written_test": false,
+      "regular_bonus": "우수인턴 선정 시 3년 이내 신입직원 채용 서류전형 면제 1회 부여",
+      "has_regular_bonus": true,
+      "disability_condition": "장애 전형 별도모집(구분모집) · 「장애인고용촉진 및 직업재활법」 제2조 등록장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 18세 이상 만 34세 이하 (1991.11.25~2008.11.24 출생, 제대군인 연장)",
+      "preferred_certs": "중증장애인(면접 3%)·취업지원대상자·북한이탈주민·한부모·다문화 가점 (최대 10점)",
+      "duties": "연금·재해보상 등 행정업무 지원",
+      "tips": [
+        "장애 전형이 별도 모집되므로 반드시 '장애' 전형으로 지원하고 중복지원은 불합격 처리됨에 유의",
+        "장애 전형은 반일제(주 20시간) 근무로 보수가 낮은 대신 우수인턴 시 신입채용 서류전형 면제 혜택이 큼",
+        "중증장애인은 면접 가점이 있으므로 중증장애인확인서 등 증빙을 준비"
+      ],
+      "attachments": [
+        {
+          "name": "사회형평적 체험형 청년인턴 채용 공고(3차).pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086286"
+        },
+        {
+          "name": "[별첨4] 입사지원서.hwpx",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086287"
+        },
+        {
+          "name": "[별첨1] 직무 설명자료.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086288"
+        },
+        {
+          "name": "기타 별첨자료(공무원연금공단).zip",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3086289"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true,
+      "source": "잡알리오"
     },
     {
       "id": "alio_intern_307583",
@@ -4300,48 +4355,6 @@
       "source": "잡알리오"
     },
     {
-      "id": "cleaneye_intern_ce-2026-2007100264-000084",
-      "source": "클린아이(지방공기업)",
-      "year": 2026,
-      "month": 8,
-      "company": "서울시설공단",
-      "title": "2026년 서울시설공단 청년 체험형 인턴(장애인전형) 공개선발 공고(예술작가)",
-      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2007100264&entSeq=000084",
-      "location": "서울특별시 성동구",
-      "distance_zone": "서울 기타",
-      "distance_rank": 4,
-      "is_remote": false,
-      "posted_date": "2026-08-11",
-      "application_start": "2026-08-11",
-      "deadline": "2026-08-31",
-      "status": "마감",
-      "is_disabled_restricted": true,
-      "is_experiential_intern": true,
-      "recruit_count": "장애인전형 3명",
-      "competition_info": "미공개",
-      "work_period": "공고문 참고 (체험형 인턴)",
-      "salary_text": "연 1,200만원 이하 (시간제)",
-      "salary_monthly_krw": null,
-      "work_hours": "시간제",
-      "selection_process": "공고문 참고",
-      "has_written_test": false,
-      "regular_bonus": "명시 없음",
-      "has_regular_bonus": false,
-      "disability_condition": "장애인전형 · 등록장애인",
-      "disability_severity": "상세 확인",
-      "age_limit": "청년 (연령 상세 공고문 참고)",
-      "preferred_certs": "국가유공자 우대",
-      "duties": "예술작가 분야 체험형 인턴 업무(공단 시설·문화 관련 지원)",
-      "tips": [
-        "'장애인전형' 별도 선발이므로 지원 시 장애인 등록 증빙을 미리 준비할 것",
-        "시간제(연 1,200만원 이하) 근무조건이므로 급여·근로시간을 공고문 원문으로 확인",
-        "예술작가 분야 특성상 관련 포트폴리오·경험을 자기소개에 구체적으로 기술"
-      ],
-      "attachments": [],
-      "attachment_read": false,
-      "ai_processed": true
-    },
-    {
       "id": "cleaneye_intern_ce-2026-2017000008-000053",
       "source": "클린아이(지방공기업)",
       "year": 2026,
@@ -4420,6 +4433,48 @@
         "장애인전형으로 19명을 선발하는 대규모 체험형 인턴이므로, 등록장애인 요건과 장애인 증명 서류를 준비해 지원 기회를 적극 활용하라.",
         "시간제 근무·연 1,200만원 이하 조건을 공고문에서 확인하고, 행정지원 직무 관련 경험을 자기소개에 녹여라.",
         "온라인 접수(서울시설공단 홈페이지) 방식이므로 접수 링크와 마감 시각을 미리 확인하라."
+      ],
+      "attachments": [],
+      "attachment_read": false,
+      "ai_processed": true
+    },
+    {
+      "id": "cleaneye_intern_ce-2026-2007100264-000084",
+      "source": "클린아이(지방공기업)",
+      "year": 2026,
+      "month": 8,
+      "company": "서울시설공단",
+      "title": "2026년 서울시설공단 청년 체험형 인턴(장애인전형) 공개선발 공고(예술작가)",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2007100264&entSeq=000084",
+      "location": "서울특별시 성동구",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2026-08-11",
+      "application_start": "2026-08-11",
+      "deadline": "2026-08-31",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인전형 3명",
+      "competition_info": "미공개",
+      "work_period": "공고문 참고 (체험형 인턴)",
+      "salary_text": "연 1,200만원 이하 (시간제)",
+      "salary_monthly_krw": null,
+      "work_hours": "시간제",
+      "selection_process": "공고문 참고",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인전형 · 등록장애인",
+      "disability_severity": "상세 확인",
+      "age_limit": "청년 (연령 상세 공고문 참고)",
+      "preferred_certs": "국가유공자 우대",
+      "duties": "예술작가 분야 체험형 인턴 업무(공단 시설·문화 관련 지원)",
+      "tips": [
+        "'장애인전형' 별도 선발이므로 지원 시 장애인 등록 증빙을 미리 준비할 것",
+        "시간제(연 1,200만원 이하) 근무조건이므로 급여·근로시간을 공고문 원문으로 확인",
+        "예술작가 분야 특성상 관련 포트폴리오·경험을 자기소개에 구체적으로 기술"
       ],
       "attachments": [],
       "attachment_read": false,
@@ -14575,6 +14630,53 @@
         }
       ],
       "attachment_read": false,
+      "ai_processed": true
+    },
+    {
+      "id": "cleaneye_intern_ce-2025-B000900-000008",
+      "source": "클린아이(지방공기업)",
+      "year": 2025,
+      "month": 9,
+      "company": "재단법인 경기환경에너지진흥원",
+      "title": "2025년 경기도 공공기관 장애인 청년 인턴십(체험형) 참여자 모집 (경기환경에너지진흥원)",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2025&ypEntId=B000900&entSeq=000008",
+      "location": "경기도 수원·김포 (소재지 김포시)",
+      "distance_zone": "인접 출퇴근",
+      "distance_rank": 2,
+      "is_remote": false,
+      "posted_date": "2025-09-01",
+      "application_start": "2025-09-01",
+      "deadline": "2025-09-05",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 2명 (경기도 통합 21명 중)",
+      "competition_info": "미공개",
+      "work_period": "3개월 (2025.10.01~2025.12.31)",
+      "salary_text": "2025년 경기도 생활임금 (시급 12,152원), 공정수당 별도",
+      "salary_monthly_krw": 254,
+      "work_hours": "주 5일, 1일 8시간 (09:00~18:00, 전일제)",
+      "selection_process": "원서접수 → 채용심사(서류 및 면접)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "등록장애인(「장애인복지법」상 등록 장애인, 장애인증명서 제출)",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 19세~만 39세 미취업 장애인 청년",
+      "preferred_certs": "한글·엑셀 등 OA프로그램 활용 가능자",
+      "duties": "부서 내 행정 및 서무 업무 지원 등",
+      "tips": [
+        "경기도 공공기관 통합 인턴십으로 기관별 중복지원이 불가하니 근무지·직무·근무시간(4시간/8시간)을 비교해 지원 기관을 신중히 선택할 것.",
+        "한국장애인고용공단 경기지역본부 이메일 접수만 인정되고 마감(17:00) 이전 도착분만 유효하므로 여유 있게 제출할 것.",
+        "합격 후 경기남부직업능력개발원 사전 직업교육(2일) 수료가 필수이므로 일정을 미리 확보할 것."
+      ],
+      "attachments": [
+        {
+          "name": "2025-1698_경기도 공공기관 장애인 청년 인턴십(체험형) 참여자 모집 공고문(2차).hwpx",
+          "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2025&ypEntId=B000900&entSeq=000008"
+        }
+      ],
+      "attachment_read": true,
       "ai_processed": true
     },
     {
@@ -55104,61 +55206,6 @@
       "source": "잡알리오"
     },
     {
-      "id": "alio_intern_233652",
-      "year": 2022,
-      "month": 3,
-      "company": "건강보험심사평가원",
-      "title": "2022년 체험형 청년인턴 특별채용",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=233652",
-      "location": "강원 원주(본원)·서울·경기 수원·경기 의정부·인천",
-      "distance_zone": "인접 출퇴근",
-      "distance_rank": 2,
-      "is_remote": false,
-      "posted_date": "2022-03-03",
-      "application_start": "2022-03-03",
-      "deadline": "2022-03-17",
-      "status": "마감",
-      "is_disabled_restricted": true,
-      "is_experiential_intern": true,
-      "recruit_count": "장애인 특별채용 15명 (전체 15명)",
-      "competition_info": "원주 최종 10명 선발·2.80:1, 인천 3:1, 서울·수원·의정부 최종 0명(미달)",
-      "work_period": "공고문 참고 (2022.4.11 임용 예정)",
-      "salary_text": "공고문 참고",
-      "salary_monthly_krw": null,
-      "work_hours": "공고문 참고 (학업 병행 등 근무시간 조정 불가, 전일제)",
-      "selection_process": "서류심사(한국장애인고용공단 추천 2배수 이내) → 다대일 인성면접(1배수)",
-      "has_written_test": false,
-      "regular_bonus": "명시 없음",
-      "has_regular_bonus": false,
-      "disability_condition": "장애인 특별채용 · 「장애인고용촉진 및 직업재활법」상 장애인",
-      "disability_severity": "중증·경증 무관",
-      "age_limit": "만 34세 이하 (1987.4.12 이후 출생), 제대군인·사회복무요원 최대 3세 연장",
-      "preferred_certs": "취업지원대상자 가점(모집인원 4명 이상 시)·동점자 우선순위",
-      "duties": "경영·회계·사무 분야 체험형 청년인턴(심사평가 행정 지원) 업무.",
-      "tips": [
-        "장애인 전용 특별채용으로 한국장애인고용공단 추천을 통한 접수 병행이 필요",
-        "서류는 추천 대상자 중 자격 충족자 전원 선발되고 면접(인성 100점)으로 최종 결정되므로 면접 준비가 핵심",
-        "학업 병행 등으로 근무시간 조정이 불가한 전일제 근무임을 반드시 확인"
-      ],
-      "attachments": [
-        {
-          "name": "2022년 체험형 청년인턴 특별채용 안내.pdf",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=2690921"
-        },
-        {
-          "name": "1. 응시원서.hwp",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=2690922"
-        },
-        {
-          "name": "2. 입사지원을 위한 개인정보 수집·이용·제공 동의서.hwp",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=2690923"
-        }
-      ],
-      "attachment_read": false,
-      "ai_processed": true,
-      "source": "잡알리오"
-    },
-    {
       "id": "alio_intern_235239",
       "source": "잡알리오",
       "year": 2022,
@@ -55220,6 +55267,61 @@
       ],
       "attachment_read": true,
       "ai_processed": true
+    },
+    {
+      "id": "alio_intern_233652",
+      "year": 2022,
+      "month": 3,
+      "company": "건강보험심사평가원",
+      "title": "2022년 체험형 청년인턴 특별채용",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=233652",
+      "location": "강원 원주(본원)·서울·경기 수원·경기 의정부·인천",
+      "distance_zone": "인접 출퇴근",
+      "distance_rank": 2,
+      "is_remote": false,
+      "posted_date": "2022-03-03",
+      "application_start": "2022-03-03",
+      "deadline": "2022-03-17",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애인 특별채용 15명 (전체 15명)",
+      "competition_info": "원주 최종 10명 선발·2.80:1, 인천 3:1, 서울·수원·의정부 최종 0명(미달)",
+      "work_period": "공고문 참고 (2022.4.11 임용 예정)",
+      "salary_text": "공고문 참고",
+      "salary_monthly_krw": null,
+      "work_hours": "공고문 참고 (학업 병행 등 근무시간 조정 불가, 전일제)",
+      "selection_process": "서류심사(한국장애인고용공단 추천 2배수 이내) → 다대일 인성면접(1배수)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애인 특별채용 · 「장애인고용촉진 및 직업재활법」상 장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 34세 이하 (1987.4.12 이후 출생), 제대군인·사회복무요원 최대 3세 연장",
+      "preferred_certs": "취업지원대상자 가점(모집인원 4명 이상 시)·동점자 우선순위",
+      "duties": "경영·회계·사무 분야 체험형 청년인턴(심사평가 행정 지원) 업무.",
+      "tips": [
+        "장애인 전용 특별채용으로 한국장애인고용공단 추천을 통한 접수 병행이 필요",
+        "서류는 추천 대상자 중 자격 충족자 전원 선발되고 면접(인성 100점)으로 최종 결정되므로 면접 준비가 핵심",
+        "학업 병행 등으로 근무시간 조정이 불가한 전일제 근무임을 반드시 확인"
+      ],
+      "attachments": [
+        {
+          "name": "2022년 체험형 청년인턴 특별채용 안내.pdf",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2690921"
+        },
+        {
+          "name": "1. 응시원서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2690922"
+        },
+        {
+          "name": "2. 입사지원을 위한 개인정보 수집·이용·제공 동의서.hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2690923"
+        }
+      ],
+      "attachment_read": false,
+      "ai_processed": true,
+      "source": "잡알리오"
     },
     {
       "id": "alio_intern_235369",
@@ -55493,6 +55595,53 @@
       "source": "잡알리오"
     },
     {
+      "id": "alio_intern_235143",
+      "source": "잡알리오",
+      "year": 2022,
+      "month": 3,
+      "company": "한국해양조사협회",
+      "title": "2022년 제2차 직원 공개채용 (체험형 청년인턴)",
+      "url": "https://job.alio.go.kr/recruitview.do?idx=235143",
+      "location": "서울",
+      "distance_zone": "서울 기타",
+      "distance_rank": 4,
+      "is_remote": false,
+      "posted_date": "2022-03-25",
+      "application_start": "2022-03-25",
+      "deadline": "2022-04-08",
+      "status": "마감",
+      "is_disabled_restricted": true,
+      "is_experiential_intern": true,
+      "recruit_count": "장애제한경쟁 1명 (전체 청년인턴 4명 중)",
+      "competition_info": "장애제한경쟁 1차·최종 0명 선발(응시자 없음) / 일반전형 최종 7.67:1",
+      "work_period": "공고문 참고 (2022.5.16 임용 예정)",
+      "salary_text": "공고문 참고",
+      "salary_monthly_krw": null,
+      "work_hours": "주 5일 전일제 (공고문 참고)",
+      "selection_process": "서류전형(5배수) → 면접전형(1배수)",
+      "has_written_test": false,
+      "regular_bonus": "명시 없음",
+      "has_regular_bonus": false,
+      "disability_condition": "장애제한경쟁 · 「장애인고용촉진 및 직업재활법」 및 「장애인복지법」상 장애인",
+      "disability_severity": "중증·경증 무관",
+      "age_limit": "만 15세~34세 (채용일 2022.5.16 기준)",
+      "preferred_certs": "취업지원대상자, 장애인, 저소득층(기초수급자), 비수도권 지역인재 우대",
+      "duties": "사업관리 행정지원 (체험형 청년인턴)",
+      "tips": [
+        "장애제한경쟁 인턴은 응시자가 없어 경쟁이 낮은 편이라 장애인 지원 시 유리함",
+        "필기 없이 서류 5배수→면접 1배수 구조로, 직무기술서 기반으로 지원서를 준비할 것",
+        "취업지원대상자·저소득층·비수도권 지역인재 등 우대 항목 증빙서류를 미리 준비할 것"
+      ],
+      "attachments": [
+        {
+          "name": "2022년도 제2차 직원 채용 공고문 1부(20220325★).hwp",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=2695262"
+        }
+      ],
+      "attachment_read": true,
+      "ai_processed": true
+    },
+    {
       "id": "alio_intern_234668",
       "year": 2022,
       "month": 3,
@@ -55593,53 +55742,6 @@
       "attachment_read": false,
       "ai_processed": true,
       "source": "잡알리오"
-    },
-    {
-      "id": "alio_intern_235143",
-      "source": "잡알리오",
-      "year": 2022,
-      "month": 3,
-      "company": "한국해양조사협회",
-      "title": "2022년 제2차 직원 공개채용 (체험형 청년인턴)",
-      "url": "https://job.alio.go.kr/recruitview.do?idx=235143",
-      "location": "서울",
-      "distance_zone": "서울 기타",
-      "distance_rank": 4,
-      "is_remote": false,
-      "posted_date": "2022-03-25",
-      "application_start": "2022-03-25",
-      "deadline": "2022-04-08",
-      "status": "마감",
-      "is_disabled_restricted": true,
-      "is_experiential_intern": true,
-      "recruit_count": "장애제한경쟁 1명 (전체 청년인턴 4명 중)",
-      "competition_info": "장애제한경쟁 1차·최종 0명 선발(응시자 없음) / 일반전형 최종 7.67:1",
-      "work_period": "공고문 참고 (2022.5.16 임용 예정)",
-      "salary_text": "공고문 참고",
-      "salary_monthly_krw": null,
-      "work_hours": "주 5일 전일제 (공고문 참고)",
-      "selection_process": "서류전형(5배수) → 면접전형(1배수)",
-      "has_written_test": false,
-      "regular_bonus": "명시 없음",
-      "has_regular_bonus": false,
-      "disability_condition": "장애제한경쟁 · 「장애인고용촉진 및 직업재활법」 및 「장애인복지법」상 장애인",
-      "disability_severity": "중증·경증 무관",
-      "age_limit": "만 15세~34세 (채용일 2022.5.16 기준)",
-      "preferred_certs": "취업지원대상자, 장애인, 저소득층(기초수급자), 비수도권 지역인재 우대",
-      "duties": "사업관리 행정지원 (체험형 청년인턴)",
-      "tips": [
-        "장애제한경쟁 인턴은 응시자가 없어 경쟁이 낮은 편이라 장애인 지원 시 유리함",
-        "필기 없이 서류 5배수→면접 1배수 구조로, 직무기술서 기반으로 지원서를 준비할 것",
-        "취업지원대상자·저소득층·비수도권 지역인재 등 우대 항목 증빙서류를 미리 준비할 것"
-      ],
-      "attachments": [
-        {
-          "name": "2022년도 제2차 직원 채용 공고문 1부(20220325★).hwp",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=2695262"
-        }
-      ],
-      "attachment_read": true,
-      "ai_processed": true
     },
     {
       "id": "alio_intern_235244",
